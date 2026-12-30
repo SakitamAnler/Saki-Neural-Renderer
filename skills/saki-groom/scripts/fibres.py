@@ -5,6 +5,7 @@ All geometry is in millimetres until serialization. UE Alembic uses centimetres.
 
 import numpy as np
 from mesh_flow import distance, reparam, trace, unit
+from retouch import brush, propagate
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 
 
@@ -269,6 +270,11 @@ def zone(spec, base, number):
         widths[k::copies] = w
         dyes[k::copies] = dye
     guides = fixed[idx].astype("f4")
+    if "retouch" in spec:
+        delta, limits = brush(spec["retouch"], len(p), length)
+        points, guides, record["retouch"] = propagate(
+            points, guides, np.repeat(np.arange(len(p)), copies), idx, delta, **limits
+        )
     widths_g = np.full(guides.shape[:2], float(spec["width_mm"]), dtype="f4")
     dye_g = np.broadcast_to(vector(spec["color_linear"], 3), guides.shape)
     radius = float(distance(points[:, 0] - np.repeat(p[:, 0], copies, axis=0)).max())
