@@ -1,5 +1,29 @@
 # 本机操作
 
+## 从哪一个入口开始
+
+| 目标 | 本机需要什么 | 使用入口 |
+| --- | --- | --- |
+| 看流程和复制提示词 | 浏览器，下载完整仓库 | [制作页](../Lab/Plugins/SakiProbe/Content/Report/index.html#workflow) |
+| 用制作单和审看记录 | Python 3.11+，仅标准库 | [建单](workflow.md) |
+| 检查模型、布光和实际出图 | 另需 Blender，已验证 5.3.1。OptiX 需要兼容显卡和驱动 | [建模](modeling.md) · [样片](sample.md) |
+| 检查 UE 插件线索 | 可信引擎目录与工程描述文件 | 下方的 `doctor` 和 `report` |
+| 验证样件实际导入 | Windows、UE 5.9 编辑器和 PowerShell | [临时交接](delivery.md) |
+
+```powershell
+python -B saki.py plan --kind scene --delivery film
+python -B saki.py inspect --source "D:\Art\场景.blend" --views --open
+```
+
+自动查找 Blender 失败时加 `--blender "D:\Tools\Blender\blender.exe"` 或设置 `SAKI_BLENDER`。启动失败看本次工作目录里的脚本日志。不要用来源不明的程序或工程做本机验证。
+
+## 不装 UE 也能开始
+
+- 想先看一件物体，从[白模到布光](sample.md)做一台相机。
+- 想看景深，运行 `python -B saki.py film --demo --start 47 --end 50 --width 448 --samples 3`。本机需要 Blender，程序找不到时加 `--blender` 指向可执行文件。再按[完整拍摄步骤](film.md)输出视频。
+- 已经有两段素材，用[同帧对照](compare.md)检查闪动。只需要 Python 和本机 FFmpeg。
+- 手上有官方 Streamline 压缩包，用 `python -B saki.py sdk --source "本机文件.zip"` 核对目录。命令不安装或加载库。
+
 ## 只读规划
 
 打开 [离线页面](../Lab/Plugins/SakiProbe/Content/Report/index.html) 或阅读[项目路线](../ROADMAP.md)。下载后的 HTML 可以断网使用。没有预检数据时只显示规划。GitHub 上直接点 HTML 文件看到的是源码。
@@ -49,8 +73,8 @@ python -B saki.py doctor --engine $env:SAKI_ENGINE --project $project --no-gpu
 ## 在 UE 里看
 
 1. 使用 UE 5.9 打开 [Lab/SakiLab.uproject](../Lab/SakiLab.uproject)。工程不含角色，默认空白地图。
-2. 选择顶部 **Saki → 打开本机预检与路线图**。插件会在本项目的 `Saved/Saki` 写入报告，再请求默认浏览器打开。若没有自动打开，从输出日志查 `SAKI_REPORT`。
-3. 选择 DLAA，再选帧生成。前者检查文件线索，后者在编辑器目标下提示改用独立呈现。点击“项目路线”查看后续步骤。
+2. 选择顶部 **Saki → 打开制作流程与 UE 预检**。插件会在本项目的 `Saved/Saki` 写入报告，再请求默认浏览器打开。若没有自动打开，从输出日志查 `SAKI_REPORT`。
+3. 进入 UE 预检，选择 DLAA，再选帧生成。前者检查文件线索，后者在编辑器目标下提示改用独立呈现。回到制作流程查看后续步骤。
 4. 关闭报告和隔离编辑器即可。其它工程无需安装插件。若系统阻止启动脚本，保留原权限，先用终端路径检查。
 
 ## 能读什么

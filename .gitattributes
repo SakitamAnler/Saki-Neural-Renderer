@@ -4,3 +4,4 @@
 *.uproject text eol=lf
 *.uplugin text eol=lf
 *.png binary
+*.webp binary

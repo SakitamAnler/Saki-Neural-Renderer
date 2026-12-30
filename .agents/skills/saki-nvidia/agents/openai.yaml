@@ -1,0 +1,4 @@
+interface:
+  display_name: "saki-nvidia"
+  short_description: "验证 Blender 的 OptiX 渲染与 UE 中各项 DLSS 功能的接入条件"
+  default_prompt: "用 $saki-nvidia 选择当前宿主能验证的 NVIDIA 渲染路径，保留原生基线与实际证据。"

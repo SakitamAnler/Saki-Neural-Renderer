@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Saki · 白模分层检查</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;max-width:min(1280px,94%);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#efefec;background:#10191d}
+h1{font-size:22px;margin:0}header,footer,nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{padding:8px 15px;font:inherit;background:#26383e;border:none;border-radius:8px;color:white;cursor:pointer}
+button[aria-pressed=true]{background:#b8e9d9;color:#102433}a{color:#b8e9d9;text-decoration:none}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0;position:relative;border-radius:12px;overflow:hidden}
+img{display:block;width:100%}figcaption{position:absolute;top:8px;left:10px;font-size:13px;border-radius:5px;background:#0f222bca;padding:3px 9px;pointer-events:none}
+p,footer{font-size:14px;color:#b8c7ce}footer{margin-top:15px}footer a{margin-left:14px}
+@media(max-width:780px){main{grid-template-columns:1fr 1fr;gap:9px}}@media(max-width:480px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Saki　/　白模分层检查</h1><nav aria-label="切换层级"></nav></header>
+<p>六个机位共用正交比例。点击视图查看原尺寸。工作台白模不反映最终材质、透明度与引擎模拟。</p>
+<main></main>
+<footer><span>前方沿世界 −Y，右侧沿 +X，Z 向上</span><span><a href="asset.json">资产数据</a><a href="views.json">机位记录</a></span></footer>
+<script>
+const peel=__PEEL__
+const angles={front:'正面',quarter:'斜侧',side:'右侧',back:'背面',top:'斜上',low:'斜下'}
+const grid=document.querySelector('main')
+function show(mode){
+  grid.replaceChildren()
+  for(const btn of document.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.value===mode))
+  for(const [id,name] of Object.entries(angles)){
+    const fig=document.createElement('figure')
+    const a=document.createElement('a')
+    const img=document.createElement('img')
+    img.src=a.href=mode+'-'+id+'.png'
+    a.target='_blank'
+    a.rel='noopener'
+    img.alt=name
+    const label=document.createElement('figcaption')
+    label.textContent=name
+    a.append(img)
+    fig.append(a,label)
+    grid.append(fig)
+  }
+}
+if(peel)for(const [id,name] of [['full','组合'],['under','移开指定部件']]){
+  const btn=document.createElement('button')
+  btn.value=id
+  btn.textContent=name
+  btn.onclick=()=>show(id)
+  document.querySelector('nav').append(btn)
+}
+show('full')
+</script></body></html>

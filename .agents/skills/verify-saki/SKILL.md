@@ -1,6 +1,6 @@
 ---
 name: verify-saki
-description: 在 Saki Neural Renderer 仓库内验证 UE 预检、离线画质路线、任务依赖和 Saki 编辑器入口。用于检查目标工程具备哪些线索、区分静态声明和真实 NVIDIA 运行证据，以及复验报告。不会安装驱动或改变目标工程。
+description: 在 Saki Neural Renderer 仓库内验证制作单、Blender 样件、影片续拍、同帧对照、CPU 防闪、UE 预检与编辑器入口。用于检查目标工程具备哪些线索、区分静态声明和真实 NVIDIA 运行证据，以及复验报告。不会安装驱动或改变目标工程。
 ---
 
 # 验证 Saki
@@ -21,6 +21,7 @@ description: 在 Saki Neural Renderer 仓库内验证 UE 预检、离线画质�
 2. [离线报告](features/report.md)验证选择、数据与页面是否一致。
 3. 涉及 UE 菜单时运行[编辑器自检](features/editor.md)。若同一 SakiLab 正在使用，改在独立检出中验证。
 4. 涉及任务调整时运行[任务读取](features/queue.md)，再从根目录执行 `python -B saki.py check`。
+5. 制作单、样件或 SDK 清单按[资产验证](features/production.md)检查。动画与视频对照按[镜头和防闪](features/film.md)检查。
 
 ## Evidence
 

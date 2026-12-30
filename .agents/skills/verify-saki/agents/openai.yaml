@@ -1,4 +1,4 @@
 interface:
   display_name: "verify-saki"
-  short_description: "核对 Saki 的 UE 插件线索、预检报告和编辑器入口"
+  short_description: "复核 Saki 的三维制作、镜头、视频、UE 交接和设备证据"
   default_prompt: "用 $verify-saki 检查当前工程能验证哪些画质功能，并给出证据和下一步。"

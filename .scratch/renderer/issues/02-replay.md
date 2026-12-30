@@ -6,7 +6,7 @@ Requires decision: -
 
 ## Parent
 
-[角色渲染对照台](../spec.md)
+[三维制作与渲染](../spec.md)
 
 ## What to build
 

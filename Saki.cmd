@@ -16,7 +16,7 @@ if "%~1"=="" goto open
 "%SNR_PY%" -B "%~dp0saki.py" %*
 exit /b %ERRORLEVEL%
 :open
-"%SNR_PY%" -B "%~dp0saki.py" report --open
+"%SNR_PY%" -B "%~dp0saki.py" report --open --workflow
 if errorlevel 1 pause
 exit /b %ERRORLEVEL%
 :missing

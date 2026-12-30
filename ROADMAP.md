@@ -1,47 +1,60 @@
-# 从一缕刘海到一次可复验的切换
+# 从设定到镜头
 
-**第一件事**是固定镜头，在同一台机器上将同一段动作原样跑两遍。若这两遍就有明显差异，开关超分后的差异很难归因。先处理复现问题，再进入画质评审。
+[工作流](docs/workflow.md) · [项目目标](.scratch/renderer/spec.md) · [决策地图](.scratch/decisions/map.md) · [接手开发](docs/handoff.md)
 
-[需求规格](.scratch/renderer/spec.md) · [决策地图](.scratch/decisions/map.md) · [验收协议](docs/validation.md) · [怎样继续](docs/handoff.md)
-
-## 交付顺序
+提交作品时，先选目标。电影需要源帧和时间连续性，实时交付还要考虑帧时间、输入与呈现。无需等 UE 插件到齐才能做模型、调镜头或在 Blender 拍摄。
 
 ```mermaid
 flowchart LR
-    Host["宿主预检"] --> Replay["原生复拍"]
-    Replay --> Motion["发丝运动回放"]
-    Replay --> Mask["分区与调色"]
-    Replay --> Ext["外置参考"]
-    Host --> Build["兼容组合实测"]
-    Build --> AA["DLAA"]
-    Motion --> AA
+    Intent["设定和用途"] --> Shape["建模与分件"]
+    Shape --> Surface["材质与灯光"]
+    Shape --> Pose["按需绑定和模拟"]
+    Surface --> Shoot["静帧与多镜头"]
+    Pose --> Shoot
+    Shoot --> Check["审片与同帧对照"]
+    Shape --> Host["UE 交接"]
+    Host --> Replay["原生复拍"]
+    Host --> Build["插件兼容验证"]
+    Replay --> AA["DLAA"]
+    Build --> AA
     AA --> SR["超分"]
     AA --> RR["光线重建"]
-    Build --> FG["独立呈现与插帧"]
-    Motion --> FG
-    Build --> NR["神经渲染可行性"]
-    Motion --> NR
-    Access["SDK 访问条件"] -.-> NR
+    Build --> FG["呈现与帧生成"]
+    Replay --> FG
+    Build --> NR["神经渲染"]
+    Access["独立访问条件"] -.-> NR
 ```
 
-图中实线表示本项目选择的实施顺序，虚线是外部条件。图中的分支可以独立退出。具体前置条件由任务文件维护，执行 `.\Saki.ps1 next` 可查当前能推进的工作。
+## 已经可以复现
 
-| 交付 | 作者能亲自检查什么 | 停下来的条件 |
-| --- | --- | --- |
-| [宿主预检](.scratch/renderer/issues/01-probe.md) | 菜单和命令行看到同一份真实插件线索 | 把未知能力当成功 |
-| [原生复拍](.scratch/renderer/issues/02-replay.md) | 两次同帧截图可对齐，取消后能回到原设置 | 镜头、曝光或帧号漂移 |
-| [发丝运动回放](.scratch/renderer/issues/03-motion.md) | 同步慢放转头和阵风，定位突然截断的那一帧 | 模拟起点无法重现 |
-| [角色分区](.scratch/renderer/issues/04-look.md) | 切换银发、眼睛、皮肤、金属和背景，逐区检查边缘 | 眼白被染色，发丝出现硬边 |
-| [兼容组合](.scratch/renderer/issues/05-compat.md) | 同一 UE 构建加载官方插件并查询目标功能 | 发行版不匹配、能力未知或缺少授权 |
-| [DLAA](.scratch/renderer/issues/06-dlaa.md) | 原生尺寸下检查细发轮廓 | 回退、缩放或缺少执行证据 |
-| [超分](.scratch/renderer/issues/07-sr.md) | 输入尺寸相同，比较重建、闪烁和成本 | 实际输入或模型预设无法核对 |
-| [光线重建](.scratch/renderer/issues/08-rr.md) | 近看耳后和花饰，回放反射与遮挡 | 缺少匹配的光追信号或重复重建 |
-| [帧生成](.scratch/renderer/issues/09-fg.md) | 用真实显示帧和延迟记录检查转头 | 仅有静帧或平均帧率 |
-| [神经渲染](.scratch/renderer/issues/10-nr.md) | 先核对接入权与可观测接口，再决定是否制作 | 缺少许可、版本或独立证明 |
-| [Magpie 参考](.scratch/renderer/issues/11-external.md) | 对照外部档位，留存原生输入 | 两路取景、裁切或显示变换不一致 |
+| 入口 | 验证什么 |
+| --- | --- |
+| [选择步骤](.scratch/renderer/issues/12-plan.md) | 角色、道具与场景可以进入同一套制作单，上游变化触发复审 |
+| [检查资产](.scratch/renderer/issues/13-asset.md) | 用原创相机或自己的模型检查尺寸、部件、角度与遮挡 |
+| [验证渲染](.scratch/renderer/issues/14-optix.md) | 分开核对 Cycles、硬件追踪与降噪，查看原图和同采样对照 |
+| [拍摄序列](.scratch/renderer/issues/16-film.md) | 多镜头、光圈和焦平面、逐帧回执、续拍和可选 MP4 |
+| [比较两段视频](.scratch/renderer/issues/17-compare.md) | 核对时间轴，拖动分界线，定位要仔细检查的帧 |
+| [防闪参考](.scratch/renderer/issues/22-temporal.md) | 比较同一增强强度下的波动和运动拖影 |
+| [预检](.scratch/renderer/issues/01-probe.md) 与 [交接](.scratch/renderer/issues/15-uefbx.md) | UE 的安装线索、菜单、临时静态网格导入、尺寸、槽位和 UV |
+| [SDK 清单](.scratch/renderer/issues/18-sdk.md) | 从已有 Streamline 压缩包核对目录和头文件，不执行厂商库 |
 
-## 哪些事情可以同时做
+## 下一轮制作工具
 
-引擎适配受阻时，仍可完成原生复拍、Groom 排查和角色分区。两组画面都漂移时先修宿主。只有候选漂移时，再查候选路径。面部质感、发型、工程恢复与性能单独给结论，避免用高帧率抵消明显的穿模。
+- [角色变形](.scratch/renderer/issues/19-deform.md)　用可分发的原创关节样件，核对权重、变形与极限姿态。
+- [材质交接](.scratch/renderer/issues/20-lookdev.md)　让样件的玻璃、漆面、金属和刻字进入 UE，核对曝光与高光。
+- [影片交接](.scratch/renderer/issues/21-movie.md)　将时间线和机位交给 Sequencer，复核 Movie Render Queue 的实际输出。
 
-小版本以能展示的行为来划分。**0.1** 交付预检。**0.2** 目标是可复验的原生回放。下一阶段交付分区和第一条有逐帧证据的 NVIDIA 路径。后续分支按可用性推进，不预设发布日期。
+## 引擎接入
+
+| 任务 | 通过条件 |
+| --- | --- |
+| [原生复拍](.scratch/renderer/issues/02-replay.md) | 两轮同条件输出可对齐，故意改机位能被发现，退出能复原 |
+| [发丝运动](.scratch/renderer/issues/03-motion.md) · [材质分区](.scratch/renderer/issues/04-look.md) | 可选压力样例，检查穿插、遮挡和边缘 |
+| [兼容组合](.scratch/renderer/issues/05-compat.md) | 同一构建能加载官方包，读回功能支持和失败原因 |
+| [DLAA](.scratch/renderer/issues/06-dlaa.md) · [超分](.scratch/renderer/issues/07-sr.md) | 锁定输入尺寸与运动，核对实际模式、输出、稳定性和成本 |
+| [光线重建](.scratch/renderer/issues/08-rr.md) | 确认可用的带噪光线、材质信号和被替换的渲染阶段 |
+| [帧生成](.scratch/renderer/issues/09-fg.md) | 在有效显示链记录源帧、生成帧、呈现时间和延迟 |
+| [神经渲染](.scratch/renderer/issues/10-nr.md) | 先独立确认官方访问条件、版本和可观测接口 |
+| [外部参考](.scratch/renderer/issues/11-external.md) | 显示端与原生输出可以同帧核对，记录捕获和恢复条件 |
+
+上图是制作路线。开发任务的实际依赖由各任务头部维护，运行 `python -B saki.py next` 查看未被阻塞的条目。具体能力以[当前验证记录](docs/verification.md)为准。

@@ -1,10 +1,22 @@
 # 工程设计
 
-**美术只选一个效果。** Saki 应该先告诉作者这次能测什么。缺插件、渲染回退、模拟顺序不同，分别给出原因。只有两边都记录完整才进入正式对照。
+以制作阶段划分边界。制作单保存用户目标与审看意见，Blender 进程负责读模型或渲染，UE 宿主独立盘点和验证交接。画面判断、工具执行、实际呈现分别记录。
 
 ## 现有代码
 
 ```text
+Pipeline/
+  workflow.json                   阶段、产物、返工条件与选项
+  blender/                        样件、检查、六视图、静态 FBX、Cycles
+  post/temporal.cpp               可选 C++17 双向运动估计与差值滤波
+  review.html · views.html        本地对照和白模检查
+tools/
+  production.py                   路线展开、文件摘要和本地复核记录
+  studio.py                       Blender 进程、源文件保护和日志核实
+  film.py                         逐帧回执、断点续拍和视频复核
+  compare.py · stabilize.py        时间轴、画面测量和双路视频管线
+  sdk.py                          只读压缩包目录与头文件
+  sync_workflow.py                用阶段清单更新离线模板
 Lab/
   SakiLab.uproject               独立 UE 5.9 空白工程
   Config/DefaultEngine.ini       入口地图、图形接口和本地脚本设置
@@ -22,14 +34,20 @@ saki.py                          命令行入口
 Saki.ps1                         Windows Python 定位
 tools/                           编辑器、网页验收和本地任务读取
 tests/                           公开接口与仓库完整性检查
-.agents/skills/verify-saki/       本项目的验证手册
+.agents/skills/                  制作、NVIDIA、复验三个项目技能
 .scratch/                        受版本管理的规格、任务和决策问题
 ```
 
 ```mermaid
 flowchart LR
+  CLI["终端"] --> Plan["制作单与复查记录"]
+  CLI --> Host["隔离的 Blender 进程"]
+  Host --> Asset["模型检查和六视图"]
+  Host --> Shot["静帧和渲染记录"]
+  Host --> Mesh["样件 FBX"]
+  Mesh --> Check["SakiLab 临时导入"]
   Menu["UE 的 Saki 菜单"] --> Inspect["读取本机声明"]
-  CLI["终端"] --> Inspect
+  CLI --> Inspect
   Inspect --> Assess["预检判定"]
   Assess --> Print["终端或 JSON"]
   Assess --> Report["本地报告"]
@@ -40,7 +58,13 @@ flowchart LR
 
 设备清单是机器级信息。读取器没有解析 UE 的全部配置合并、设备配置、命令行或运行时覆盖。工程声明和实际 GPU、RHI、功能模式分开记录。发现指向其它目录的链接时保持有限扫描，报告会提示范围。
 
-## 下一阶段的接口约定
+## 文件和执行边界
+
+`Local/jobs` 中的制作单按创建时的阶段顺序冻结。每次审看记录对应的文件摘要和上一项的记录标识。历史不覆盖，失效从最早的依赖传递。它只表达制作判断。`Artifacts` 保留独立的每次执行，`Lab/Saved/Saki` 记录编辑器端检查。三者默认不提交。
+
+`Pipeline/workflow.json` 是阶段定义来源。修改后运行 `python tools/sync_workflow.py`，再跑 `python -B saki.py check`。网页不需要本地服务。Blender 模块在后台解释器中运行，只有宿主验证脚本导入 `unreal`。详情见[制作分工](adr/0004-production.md)。
+
+## UE 下一阶段的接口约定
 
 以下是设计，尚未实现。直到存在真实用例，再为对应功能创建 C++ 模块。
 

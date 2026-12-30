@@ -1,23 +1,65 @@
-# 用本地技能推进 Saki
+# 用技能制作一镜
 
-这是把[技术爬爬虾讲 Matt Pocock 与 Poteto 的视频](https://www.bilibili.com/video/BV1vfyczoE7U/)用到一个 UE 项目的实例。下表的时间是方便回看的抽样位置。作者展示的示例项目与 Saki 的实际能力分开记录。
+在 Codex 中把完整仓库作为工作目录打开。当前项目随附三个技能，放在 [`.agents/skills`](../.agents/skills) 中。输入 `$saki` 选择制作入口。新下载后若列表尚未刷新，重新打开仓库开启会话，或直接指定对应的 `SKILL.md`。保留目录结构，技能会读取同一仓库里的脚本与说明。
 
-## 先用这一条
+| 技能 | 适合什么时机 | 交给它什么 |
+| --- | --- | --- |
+| [`$saki`](../.agents/skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
+| [`$saki-nvidia`](../.agents/skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
+| [`$verify-saki`](../.agents/skills/verify-saki/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
 
-在 Codex 打开仓库根目录，使用项目内的 [verify-saki](../.agents/skills/verify-saki/SKILL.md)。
+## 直接用中文说
 
 ```text
-$verify-saki 检查这个工程。先读本机环境，告诉我哪一步有证据，哪一步还只是计划。给我离线报告和下一项可验证的工作。
+$saki 这是我做了一半的房间。按玩家从门口走到窗边的路线检查视差、遮挡和反射。
+先给我看白模，再按阴天和夕阳各做一版。最终要进 UE 做一段过场。
 ```
 
-新技能放在 `.agents/skills`，允许常规发现。若当前会话没有显示新技能，可重新打开仓库开始新会话，或直接指定技能的 `SKILL.md`。不安装其它技能也能执行 `python saki.py next` 和 `python saki.py check`。
+```text
+$saki 这个头部正面可以，但转到侧后方会露底。请逐层移开外层和附件，
+把真正缺面、遮挡错误和材质问题分开，先交修前修后的同机位图。
+```
 
-## 教程里的方法用在哪里
+```text
+$saki-nvidia 用当前 .blend 的活动镜头实测 OptiX。看小字、发丝或反光面的损失。
+单独列出实际设备、采样和降噪记录。UE 这一轮只查环境。
+```
+
+```text
+$verify-saki 复验这次的制作单、同机位对照和 UE 交接。
+写清哪些是静态检查、哪些实际运行过、哪些缺证据。
+```
+
+```text
+$saki 第一个镜头的焦点从取景窗移到刻字，第二镜沿侧面绕过机身。
+先用 film --demo 验证两镜切点，再输出完整 4 秒和审片页。
+```
+
+```text
+$saki-nvidia 这两段视频在发丝上有闪动。A 是原片，B 是录回的增强版。
+镜头从第 1 和 49 帧开始。先核对时间轴，然后看同帧对照，标出要回看的帧号和不确定项。
+```
+
+已有工程可从中途进入。技能先读已有文件，缺少决定性的镜头意图、输出端或人物设定才需要再沟通。用户说“先看效果”时先给画面和可打开的文件。没有 Codex 也能按[本机指南](quickstart.md)直接运行。
+
+镜头设置与切点用[多机位拍摄](film.md)验证，同源视频按[同帧对照](compare.md)定位，再按需用[防闪参考程序](temporal.md)测开关。
+
+## 可选的专业技能
+
+- 建模可参考 [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) 中的 `blender-hardsurface-modeling` 和 `blender-asset-qa`。按[建模清单](modeling.md)验收剪影、分件和底面。
+- 角色变形可以配合 [character-rig-craft](https://github.com/YILING0013/character-rig-craft) 确认骨架、极限姿态和交接。只有需要曲线时再配合 `blender-hair-grooming`。技能不能替代引擎里的求解器实测。
+- 影棚用 `blender-lighting-lookdev` 与 `blender-rendering` 设计源光、轮廓、镜头和材质小样。`blender-export-pipelines` 适合核对坐标、单位与交付格式。无外部技能时按[布光](lighting.md)和[交付](delivery.md)操作。
+
+这些外部项目未打包。应按当前版本检查本机是否已安装、是否允许调用和适用的软件版本。项目技能会提供替代的操作清单，不会自动修改全局设置。
+
+## 开发这个仓库时参考的方法
+
+下表时间来自[技术爬爬虾讲 Matt Pocock 与 Poteto 的视频](https://www.bilibili.com/video/BV1vfyczoE7U/)，方便按需要回看。视频里的示例项目和本仓库的功能分别验收。
 
 | 回看 | 方法 | 在 Saki 里的产物 |
 | --- | --- | --- |
-| [01:51](https://www.bilibili.com/video/BV1vfyczoE7U/?t=111) | `in-your-own-words` 先复述用户困惑 | [需求规格](../.scratch/renderer/spec.md)先描述刘海截断与画质归因 |
-| [02:29](https://www.bilibili.com/video/BV1vfyczoE7U/?t=149) | 按需手动触发 | 选对任务再点名技能，保留用户本地策略 |
+| [01:51](https://www.bilibili.com/video/BV1vfyczoE7U/?t=111) | `in-your-own-words` 先复述用户困惑 | [需求规格](../.scratch/renderer/spec.md)从完整交付和返工原因入手 |
+| [02:29](https://www.bilibili.com/video/BV1vfyczoE7U/?t=149) | 按需手动触发 | 选对任务再点名技能，保留已有触发策略 |
 | [04:27](https://www.bilibili.com/video/BV1vfyczoE7U/?t=267) | `grilling` 或 `grill-me` 逐层确定决策 | [宿主选择](../.scratch/decisions/issues/04-host-choice.md)先查官方适配，再讨论要不要新装引擎 |
 | [07:26](https://www.bilibili.com/video/BV1vfyczoE7U/?t=446) | `reframe` 找能改变设计的术语 | [术语表](../GLOSSARY.md)区分采集阶段、逐帧执行和实际呈现 |
 | [08:25](https://www.bilibili.com/video/BV1vfyczoE7U/?t=505) | `sharpen` 找更有解释力的验证 | 先拍两遍原生画面，用实际波动决定是否可以对比 |
@@ -30,7 +72,7 @@ $verify-saki 检查这个工程。先读本机环境，告诉我哪一步有证�
 
 ## 本地版本差异
 
-仓库只随附 `verify-saki`。下面的名称来自本次检查过的本地安装。它们是可选的工作方法，未将外部技能正文复制到仓库，也没有更改任何全局触发设置。
+下面的名称来自本次检查过的本地安装。它们是可选的工作方法，未将外部技能正文复制到仓库，也没有更改任何全局触发设置。
 
 - `disable-model-invocation: true` 是在部分技能正文里看到的手动调用声明。另有技能在 `agents/openai.yaml` 中明确设置 `allow_implicit_invocation: false`。宿主的发现规则可能不同，使用 `$技能名` 点名最明确。
 - 本地 `grill-me` 和 `grilling` 同时存在。需要用户决定版本、预算或权限时再问，能从工程读出的事实由预检解决。

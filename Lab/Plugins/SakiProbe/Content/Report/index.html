@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Saki Neural Renderer · 项目路线</title>
+<title>Saki Neural Renderer · 制作流程</title>
 <style>
 :root{--ink:#132333;--muted:#526677;--line:#d8dfe2;--paper:#f5f6f4;--cool:#00695e;--accent:#a8ebd9;--navy:#122739;--warm:#854414;--mono:Consolas,'SFMono-Regular',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
@@ -33,45 +33,59 @@ article{padding:30px 36px;min-width:0}article .spread{align-items:flex-start;fle
 .notice{padding:15px 18px;background:#f4f8f7;border-left:3px solid #2d8573;line-height:1.7}.notice b{color:#046459;font-size:14px}
 .notice p{margin-top:3px}.rule{display:grid;grid-template-columns:94px 1fr;gap:9px;margin-top:17px;font-size:14px}.rule dt{color:var(--muted)}.rule dd{margin:0}
 details{padding:16px 24px}summary{font-size:14px;font-weight:600;cursor:pointer}#facts{padding-top:10px;font-size:14px}#facts ul{margin:8px 0;padding-left:22px}
-.path-head{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap;margin:32px 0 12px}
-.flow{counter-reset:item;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);gap:1px}
-.flow section{background:#fff;padding:24px;position:relative}
-.flow section:first-child{background:#e7f4ef}.flow section:before{counter-increment:item;content:counter(item,decimal-leading-zero);display:block;font:14px var(--mono);color:var(--cool);margin-bottom:20px}
-.flow section small{position:absolute;top:20px;right:24px;color:var(--muted)}.flow h3{font-size:19px}.flow p{color:var(--muted);margin:9px 0 16px}.flow b{font-size:13px;color:var(--cool);font-weight:600}
-#path .note{font-size:14px;color:var(--muted);margin:16px 0}footer{margin-top:20px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+#path .note{font-size:13px;color:var(--muted);margin:10px 0}
+select{display:block;width:100%;margin-top:5px;padding:8px 10px;border-radius:7px;border:1px solid #bac8cc;background:#fff;color:var(--ink);font:inherit}
+select:disabled{background:#f5f6f6;opacity:.6}.options{display:grid;grid-template-columns:1fr 1.2fr 1.15fr 1.2fr auto;gap:15px;align-items:end;padding:17px 22px}
+.options label{font-size:13px;color:#425866}.options select{font-size:15px}.tick{display:flex;gap:6px;align-items:center;padding-bottom:10px;white-space:nowrap}input{accent-color:var(--cool)}
+#stages{display:grid;gap:1px}#stages button{padding:8px 10px}#stages .num{min-width:22px}
+#path .workbench{min-height:350px}#path aside{padding:20px 14px}#path article{padding:24px 30px}
+#path h2{font-size:26px}.lead{margin:12px 0 16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two section{border-top:2px solid #acd7cb;background:#f3f8f6;padding:14px 16px;font-size:14px}.two section+section{border-color:#e6c79f;background:#fcf8f2}
+.two b{display:block;font-size:13px;color:var(--cool);margin-bottom:4px}.two section+section b{color:#94521d}
+.prompt{margin:18px 0 0}.prompt b{font-size:13px}.mini{color:var(--cool);font-size:13px;font-weight:600;border-radius:6px;border:1px solid #a5cfc2;padding:4px 9px;background:#f6fbf9}.mini:hover{background:#def2ec}
+#prompt{background:#f3f5f5;font-size:14px;border-radius:7px;padding:11px 14px;margin-top:9px;overflow-wrap:anywhere;user-select:all}
+#cmd{font:13px/1.6 var(--mono);color:#34495a;overflow-wrap:anywhere;user-select:all}
+@media(max-width:940px){.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px}.tick{padding:0}.two{grid-template-columns:1fr}#path article{padding:20px}}
+@media(max-width:740px){#stages{grid-template-columns:1fr 1fr;gap:4px}#stages .route{font-size:13px;background:#f1f5f4}#stages .route[aria-pressed=true]{background:#d7f1e8}#path h2{font-size:21px}.options select{font-size:13px;padding:6px}.hero>svg{display:none}}
+footer{margin-top:20px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 [hidden]{display:none!important}
 .hero>svg{mask-image:linear-gradient(to right,transparent,#000 31%)}
 .step[data-caution=true]{background:#fff4e7}.step[data-caution=true] strong{color:var(--warm)}
-@media(max-width:940px){.workbench{grid-template-columns:245px 1fr}.machine section{padding:0 15px}.machine strong{font-size:15px}article{padding:24px 20px}.hero>svg{right:-90px;opacity:.6}.flow{grid-template-columns:1fr 1fr}.step{padding:10px 8px}.brand strong{font-size:16px}}
-@media(max-width:740px){.wrap{width:92vw}.bar{flex-wrap:wrap;padding-top:15px;gap:6px}.tabs{width:100%;gap:25px}.tabs button{height:40px}.hero{padding:22px}.hero>svg{opacity:.16}.hero p{max-width:100%;font-size:14px}main{padding:16px 0}.machine{grid-template-columns:1fr 1fr;row-gap:14px;padding:16px 3px}.machine section:nth-child(3){border:0}.workbench{display:block}aside{border:0;border-bottom:1px solid var(--line);padding:16px}aside h3{margin-left:0}#picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.route{padding:9px 7px;background:#f5f7f7;font-size:13px;overflow-wrap:anywhere}.route:after,.num{display:none}.steps{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.path-head{gap:6px}.rule{grid-template-columns:70px 1fr}.surface{margin-top:14px}.brand strong{font-size:16px}.spread{gap:6px}article{padding:20px}.flow section{padding:22px}.flow section:before{margin-bottom:14px}}
+@media(max-width:940px){.workbench{grid-template-columns:245px 1fr}.machine section{padding:0 15px}.machine strong{font-size:15px}article{padding:24px 20px}.hero>svg{right:-90px;opacity:.6}.step{padding:10px 8px}.brand strong{font-size:16px}}
+@media(max-width:740px){.wrap{width:92vw}.bar{flex-wrap:wrap;padding-top:15px;gap:6px}.tabs{width:100%;gap:25px}.tabs button{height:40px}.hero{padding:22px}.hero>svg{opacity:.16}.hero p{max-width:100%;font-size:14px}main{padding:16px 0}.machine{grid-template-columns:1fr 1fr;row-gap:14px;padding:16px 3px}.machine section:nth-child(3){border:0}.workbench{display:block}aside{border:0;border-bottom:1px solid var(--line);padding:16px}aside h3{margin-left:0}#picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.route{padding:9px 7px;background:#f5f7f7;font-size:13px;overflow-wrap:anywhere}.route:after,.num{display:none}.steps{grid-template-columns:1fr 1fr}.rule{grid-template-columns:70px 1fr}.surface{margin-top:14px}.brand strong{font-size:16px}.spread{gap:6px}article{padding:20px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><div class="brand">
 <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#112a3a" rx="10"/><path fill="#a8ebd9" d="M29 8 14 8 8 18 21 18 17 22 8 22 8 25 20 25 30 15 16 15 18 12 29 12Z"/><path fill="white" d="M12 28H22L30 20V26L24 32H12Z"/></svg>
 <strong>Saki <span>Neural Renderer</span></strong></div>
-<nav class="tabs" aria-label="查看内容"><button id="show-path" aria-pressed="true" aria-controls="path">项目路线</button><button id="show-probe" aria-pressed="false" aria-controls="probe" disabled>本机预检</button></nav>
+<nav class="tabs" aria-label="查看内容"><button id="show-path" aria-pressed="true" aria-controls="path">制作流程</button><button id="show-probe" aria-pressed="false" aria-controls="probe" disabled>UE 预检</button></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
 <svg viewBox="0 0 440 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs><linearGradient id="strand" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#244758" stop-opacity="0"/><stop offset=".55" stop-color="#9cebd4"/><stop offset="1" stop-color="#72b1d5" stop-opacity=".62"/></linearGradient></defs>
-<g id="curves" fill="none" stroke="url(#strand)" stroke-width="1.15"></g></svg>
-<div class="eyebrow" id="kicker">Saki Lab &nbsp; / &nbsp; Project map</div>
-<h1 id="headline">让发丝经得起转头和近看</h1>
-<p id="intro">先复拍同一帧，确认头发自己会动多少，再判断画质差异来自哪里。</p>
+<defs><linearGradient id="cad" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#69b9b3"/><stop offset=".6" stop-color="#a5f0d8"/><stop offset="1" stop-color="#74b8df"/></linearGradient></defs>
+<g id="diagram" fill="none" stroke="url(#cad)" stroke-width="1.2"></g></svg>
+<div class="eyebrow" id="kicker">Saki Studio &nbsp; / &nbsp; Production</div>
+<h1 id="headline">从三维建模到最终画面</h1>
+<p id="intro">选好资产、交付目标和渲染路径。每一步都有操作提示、交付物和返工依据。</p>
 </section>
 <div id="path">
-<div class="path-head"><h2>第一条验证路线</h2><span class="dim">每一步都留下一份可复查的结果。</span></div>
-<div class="flow">
-<section><small>可运行</small><h3>核对宿主</h3><p>从工程读取 UE 构建、设备和插件声明。把能确认的事实与待验证能力分开。</p><b>交付 · 本机预检报告</b></section>
-<section><small>下一步</small><h3>原生画面复拍</h3><p>固定正面和耳后镜头，重放同一段转头。先测两次原生画面的偏差。</p><b>交付 · 两次原生采集与误差记录</b></section>
-<section><small>复拍后可并行</small><h3>检查材质分区</h3><p>逐区检查银发、瞳孔、皮肤和金属。半透明发丝下的眼白也要保留。</p><b>交付 · 分区遮罩与原生对照</b></section>
-<section><small>依赖兼容构建</small><h3>验证 DLAA 与超分</h3><p>在相同机位分别验证原生尺寸抗锯齿和低分辨率重建。保留失败时的回退记录。</p><b>交付 · 分辨率记录与执行证据</b></section>
-<section><small>依赖光追路径</small><h3>验证光线重建</h3><p>用耳后碎发和花饰反光检查重建质量，跟踪移动时的噪点、拖影和遮挡。</p><b>交付 · 信号清单与时序对照</b></section>
-<section><small>依赖独立呈现</small><h3>验证插帧与延迟</h3><p>在独立窗口或打包程序中分开统计渲染帧、生成帧与实际呈现。另测可观测延迟。</p><b>交付 · 帧间隔与延迟记录</b></section>
+<section class="surface options" aria-label="制定工作流">
+<label>资产类型<select id="kind"></select></label><label>交付目标<select id="delivery"></select></label>
+<label>渲染路径<select id="fx"></select></label><label>毛发方案<select id="hair"></select></label>
+<label class="tick"><input id="rig" type="checkbox" checked>绑定与动作</label>
+</section>
+<div class="surface workbench">
+<aside><h3 id="count">制作阶段</h3><nav id="stages" aria-label="制作阶段"></nav></aside>
+<article aria-live="polite">
+<div class="spread"><div><div class="eyebrow" id="progress"></div><h2 id="title"></h2></div><span class="mark" id="phase" data-class="plan">制作计划</span></div>
+<p class="lead" id="todo"></p>
+<div class="two"><section><b>交给下一步</b><p id="handoff"></p></section><section><b>需要返工时</b><p id="redo"></p></section></div>
+<div class="prompt"><div class="spread"><b>在 Codex 里继续</b><button id="copy" class="mini">复制提示词</button></div><p id="prompt"></p></div>
+<p class="note" id="availability"></p><code id="cmd"></code>
+</article>
 </div>
-<p class="note">Magpie 单列为外部视觉参考。DLSS 5 神经渲染单独核实 SDK 权限，与上面的验证路线分开。</p>
 </div>
 <div id="probe" hidden>
 <div class="surface machine">
@@ -91,9 +105,10 @@ details{padding:16px 24px}summary{font-size:14px;font-weight:600;cursor:pointer}
 </div>
 <details class="surface"><summary>查看扫描范围、插件与工程声明</summary><div id="facts"></div></details>
 </div>
-<footer class="spread"><span id="stamp">离线规划页 · 运行 Saki.ps1 report 可载入本机数据</span><span>Saki Probe &nbsp; / &nbsp; 0.1</span></footer>
+<footer class="spread"><span id="stamp">离线规划页 · 运行 Saki.cmd report 可载入本机数据</span><span>Saki Studio &nbsp; / &nbsp; 0.2</span></footer>
 <noscript>预检交互需要 JavaScript。纯文本数据见旁边的 preflight.json。</noscript>
 </main>
+<script id="workflow" type="application/json">{"kind":{"character":"角色","prop":"道具","scene":"场景"},"delivery":{"realtime":"UE 实时","film":"UE 成片","still":"Blender 静帧"},"hair":{"none":"不制作毛发","mesh":"分层发束","cards":"发片","groom":"Groom"},"effects":{"realtime":["native","dlaa","sr","rr","fg","nr"],"film":["native"],"still":["native","optix"]},"names":{"native":"原生基线","optix":"OptiX","dlaa":"DLAA","sr":"DLSS SR","rr":"光线重建","fg":"帧生成","nr":"神经渲染"},"stages":{"brief":{"title":"明确画面目标","action":"记录资产来源、主镜头与一台不参与调参的复核机位。锁定目标尺寸、色彩空间和交付端。","out":"镜头单、尺度参照与风格约束","redo":"参考视图互相矛盾时，记录取舍和看不见的结构。"},"character":{"title":"角色造型与分层","action":"从剪影和头身节奏起稿。拆出脸底、眼口、身体、服装与附件，逐层隐藏，检查遮挡面。","out":"多视白模、独立部件与遮挡检查","redo":"侧脸失真或去掉部件露洞，回到头骨体块和局部搭接。"},"prop":{"title":"道具结构与装配","action":"确定物理尺寸、结构分件、活动轴与接触面。用掠射光检查轮廓上的倒角宽度。","out":"可编辑道具、装配视图与实测尺寸","redo":"控制件悬空、反光折断或轮廓失真时，先修构造。"},"scene":{"title":"空间布局与取景","action":"按相机路线搭前中后景，确认真实尺度、可视范围、遮挡与视差。移开近景检查补全。","out":"场景白模、相机路线与遮挡复核","redo":"视差露空、穿墙或相邻镜头空间不连贯时回到布局。"},"mesh":{"title":"拓扑、法线与 UV","action":"检查局部面流、面朝向、薄面、接缝和 UV 用途。烘焙与平铺分开，明确哪些表面可以开放。","out":"网格清单、线框与 UV 检查","redo":"先排除翻面和重复面，保留有意开口，不能一键焊死。"},"mesh-hair":{"title":"分层发束","action":"分帽底、主分缝、前发与侧后发。按发流收尖，分离发饰，转到头顶和耳后检查。","out":"可独立开关的发束与多角度剪影","redo":"束根空隙回到主块覆盖，反光扭结回到截面旋转。"},"cards":{"title":"发片与图集","action":"先铺主层再做轮廓，按根梢方向检查透明贴图、裁切、背面、缩小与重叠开销。","out":"发片网格、透明图集与远近景检查","redo":"斜看露空或缩小时缺束，分别查摆向、覆盖和 mip。"},"groom":{"title":"曲线与 Groom","action":"固定承载网格和 UV，先梳分区引导线再插值。检查根距、走向与分缝，分离静态造型和解算。","out":"承载面、引导线、曲线交付与复导结果","redo":"静止也有暗斑或露底，先查根部和覆盖，再查灯光。"},"surface":{"title":"材质与表面","action":"先在中性光下区分底色、粗糙度、金属和透明，再转入目标风格。针对掠射高光和暗部复看。","out":"材质清单、色彩约定与中性光样张","redo":"先查贴图通道、切线和色彩变换，避免靠曝光掩盖错误。"},"rig":{"title":"绑定与变形","action":"核对骨轴、蒙皮、约束和修形。检查静息、极限、中间帧与回程。缓存和实时解算分别验证。","out":"绑定源件、动作片段与回程证据","redo":"关闭模拟后仍塌陷，回到骨点、权重和修形顺序。"},"transfer":{"title":"交接 Unreal Engine","action":"在隔离项目复导并核对单位、轴向、原点、材质槽与 LOD。骨骼、形态键和曲线各验一次。","out":"导出文件、UE 复导读数和差异清单","redo":"静态正常但动起来错位，检查骨架映射、时基与缓存。"},"light":{"title":"布光与镜头","action":"锁定主镜头、光比、焦点、曝光与显示变换。回看前景遮挡、主体眼神与背景光斑，在目标端保留一份无增强基线。","out":"场景文件、原生基线和取景参数","redo":"基线有瑕疵，先定位资产、材质、光源或运动。"},"optix":{"title":"Cycles 与 OptiX","action":"同相机、种子和采样分别关闭与开启降噪。核对设备、硬件追踪、实际降噪计时与输出。","out":"同采样对照、原始日志与高采样图","redo":"设备回退或细节损失时保留原始帧并说明原因。"},"dlaa":{"title":"UE 原生尺寸抗锯齿","action":"保持输入与显示尺寸一致。核实支持、实际执行和同一帧的输出去向。","out":"原生对照、执行记录和复核机位","redo":"仅有插件或百分比时保持未验证。"},"sr":{"title":"UE 超分重建","action":"对齐低分辨率输入与目标尺寸，检查深度、运动、曝光和抖动。原生全尺寸参考另存。","out":"SR 执行和实际尺寸、动态复查","redo":"出遮挡残影先核对历史、运动矢量与输入尺寸。"},"rr":{"title":"UE 光线重建","action":"检查未降噪信号和表面属性。对比原降噪组合与 RR，检查后续没有再次运行 SR。","out":"同预算光追基线与重建记录","redo":"只开硬件光追或缺少信号时，不能登记为 RR。"},"fg":{"title":"独立呈现与延迟","action":"用独立窗口或打包程序，核对 Reflex、源帧、生成帧和显示时序，单看交互延迟。","out":"实际显示间隔、延迟和 UI 运动","redo":"视口帧率与视频文件不能证明生成帧实际显示。"},"nr":{"title":"神经渲染接入评估","action":"先确认官方包、授权与版本，单独核实该功能的能力、执行及输出。","out":"访问结论或可复核的运行记录","redo":"无匹配授权时标为待定，保留原生交付。"},"still":{"title":"静帧交付","action":"复开工程，核对机位和材质细节。检查实际像素尺寸、透明要求、色彩与格式，保留可重渲染源件。","out":"工程、审看图、约定格式母版与记录","redo":"压缩预览或不同采样的图不能代替约定母版。"},"film":{"title":"镜头与成片","action":"用 Blender 的 film 命令先拍切点，逐帧核对焦点、光圈与动作。交接至 UE 后用 Sequencer 与 MRQ 或 MRG 检查预热、采样和色彩。验完整帧段后再编码。","out":"序列、镜头配置、审片文件与缺帧检查","redo":"检查焦点跳变、原片噪点和捕获帧号。对照同一编码路径，分开定位重影、闪烁和色差。"},"realtime":{"title":"实时交付","action":"以独立运行和目标分辨率复核 LOD、运动和交互。记录 GPU 时间、显存、帧节奏与无插件回退。","out":"可运行目标、画质档、性能数据与回退记录","redo":"只有编辑器截图时保留预览状态。"},"archive":{"title":"回看与归档","action":"从交接清单重开交付文件，核对版本、外部引用和授权。分别列出实际完成、缺陷和未测项。","out":"重开记录、交付索引与剩余风险","redo":"依赖丢失或版本变化时回到对应交付环节。"}}}</script>
 <script id="inventory" type="application/json">null</script>
 <script>
 'use strict'
@@ -105,14 +120,108 @@ const item = (node, type, value) => {
   node.append(child)
   return child
 }
-for(let i=0; i<42; i++){
-  const path = document.createElementNS('http://www.w3.org/2000/svg','path')
-  const offset = i / 41
-  const y = 100 + 34 * Math.sin(offset * Math.PI)
-  path.setAttribute('d','M-8 '+(196-3.8*i)+' C125 '+(290-4*i)+' 174 '+(-38+i*2)+' 270 '+y+' S365 '+(142-5*i)+' 484 '+(-56+4.1*i))
-  path.setAttribute('opacity',String(.26+.48*Math.sin(Math.PI*offset)))
-  el('curves').append(path)
+const rings=el('diagram')
+for(let k=0;k<8;k++){
+  const cx=115+35*k,cy=131-11*k,r=[69,70,52,48,40,62,67,68][k]
+  for(const t of [0,1]){
+    const node = document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+    node.setAttribute('cx',cx+t*6)
+    node.setAttribute('cy',cy-t*1.9)
+    node.setAttribute('rx',r*.51)
+    node.setAttribute('ry',r)
+    node.setAttribute('transform','rotate(-17 '+cx+' '+cy+')')
+    node.setAttribute('opacity',t?.3:.86)
+    rings.append(node)
+  }
 }
+for (const y of [20,48,81,114,142]){
+  const guide=document.createElementNS('http://www.w3.org/2000/svg','path')
+  guide.setAttribute('d','M30 '+(y+78)+' L426 '+(y-46))
+  guide.setAttribute('stroke-dasharray','3 5')
+  guide.setAttribute('opacity','.5')
+  rings.append(guide)
+}
+const book=JSON.parse(el('workflow').textContent)
+function list(key,entries){
+  el(key).replaceChildren()
+  for(const [id,name] of Object.entries(entries))item(el(key),'option',name).value=id
+}
+list('kind',book.kind)
+list('delivery',book.delivery)
+list('hair',book.hair)
+function drawPlan(){
+  const kind=el('kind').value, delivery=el('delivery').value, hair=el('hair').value
+  const rig=el('rig').checked, fx=el('fx').value
+  const ids=['brief',kind,'mesh']
+  if(hair!=='none')ids.push(hair==='mesh'?'mesh-hair':hair)
+  ids.push('surface')
+  if(rig)ids.push('rig')
+  if(delivery!=='still')ids.push('transfer')
+  ids.push('light')
+  if(fx!=='native')ids.push(fx)
+  ids.push(delivery,'archive')
+  const old=el('stages').querySelector('[aria-pressed=true]')?.dataset.stage
+  const stage=ids.includes(old)?old:'brief'
+  const pad=i=>String(i).padStart(2,'0')
+  put('count','制作阶段  /  '+pad(ids.length))
+  put('cmd','python -B saki.py plan --kind '+kind+' --delivery '+delivery+(hair==='none'?'':' --hair '+hair)+(rig?' --rig':'')+' --effect '+fx)
+  const selected=(key)=>{
+    const row=book.stages[key]
+    for (const button of el('stages').children)button.setAttribute('aria-pressed',String(button.dataset.stage===key))
+    put('progress','Stage '+pad(ids.indexOf(key)+1)+'  /  '+pad(ids.length))
+    put('title',row.title)
+    put('todo',row.action)
+    put('handoff',row.out)
+    put('redo',row.redo)
+    const nv=key===fx && fx!=='native'
+    put('phase',nv?(fx==='optix'?'需确认设备':'待引擎验证'):'制作计划')
+    el('phase').dataset.class=nv?'gate':'plan'
+    const parts=[book.kind[kind],book.delivery[delivery],book.names[fx]]
+    if(hair!=='none')parts.push(book.hair[hair])
+    if(rig)parts.push('绑定与动作')
+    put('prompt',(nv?'$saki-nvidia':'$saki')+' 我在做'+parts.join(' · ')+'。这次先做「'+row.title+'」。'+row.action+'请给我'+row.out+'，标出未验证项。')
+    put('copy','复制提示词')
+    put('availability',fx==='native'?'本页用于规划。制作单可在仓库根目录用下方命令预览。':fx==='optix'?'本页不会启动渲染。使用 sample --device optix 可在 Blender 实测。':'UE 接入计划。当前预检只查文件线索，未执行 '+book.names[fx]+'。')
+  }
+  el('stages').replaceChildren()
+  ids.forEach((id,i)=>{
+    const b=item(el('stages'),'button','')
+    b.className='route'
+    b.dataset.stage=id
+    item(b,'span',pad(i+1)).className='num'
+    item(b,'span',book.stages[id].title)
+    b.onclick=()=>selected(id)
+  })
+  selected(stage)
+}
+function refreshEffects(){
+  const ids=book.effects[el('delivery').value]
+  list('fx',Object.fromEntries(ids.map(id=>[id,book.names[id]])))
+}
+el('kind').onchange=()=>{
+  const character=el('kind').value==='character'
+  el('hair').disabled=!character
+  el('hair').value='none'
+  el('rig').checked=character
+  drawPlan()
+}
+el('delivery').onchange=()=>{refreshEffects();drawPlan()}
+for(const k of ['hair','rig','fx'])el(k).onchange=drawPlan
+el('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(el('prompt').textContent)
+    put('copy','已复制')
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(el('prompt'))
+    getSelection().removeAllRanges()
+    getSelection().addRange(range)
+    put('copy','已选中，请复制')
+  }
+}
+refreshEffects()
+el('fx').value='dlaa'
+drawPlan()
 const report = JSON.parse(el('inventory').textContent)
 const copy = {
   found:'找到线索', not_seen:'未找到', partial:'范围不全', not_applicable:'不适用',
@@ -126,10 +235,10 @@ function mode(active){
     el('show-'+name).setAttribute('aria-pressed',String(name===active))
   }
   const live = active==='probe'
-  put('kicker',live?'Saki Probe   /   Offline inspection':'Saki Lab   /   Project map')
-  put('headline',live?'本机渲染预检':'让发丝经得起转头和近看')
-  put('intro',live?'只读取设备与工程声明。支持、执行和呈现需要分别在引擎中验证。':'先复拍同一帧，确认头发自己会动多少，再判断画质差异来自哪里。')
-  document.title = 'Saki Neural Renderer · '+(live?'本机预检':'项目路线')
+  put('kicker',live?'Saki Probe   /   Offline inspection':'Saki Studio   /   Production')
+  put('headline',live?'本机渲染预检':'从三维建模到最终画面')
+  put('intro',live?'只读取设备与工程声明。支持、执行和呈现需要分别在引擎中验证。':'选好资产、交付目标和渲染路径。每一步都有操作提示、交付物和返工依据。')
+  document.title = 'Saki Neural Renderer · '+(live?'本机预检':'制作流程')
 }
 function choose(route){
   for(const btn of el('picker').children) btn.setAttribute('aria-pressed',String(btn.dataset.key===route.key))
@@ -182,7 +291,7 @@ if(report){
   el('show-probe').onclick = ()=>mode('probe')
   el('show-path').onclick = ()=>mode('path')
   choose(report.routes.find(r=>r.key===report.focus))
-  mode('probe')
+  mode(location.hash==='#workflow'?'path':'probe')
 }
 </script>
 </body>

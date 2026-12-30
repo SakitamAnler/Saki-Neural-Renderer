@@ -30,7 +30,7 @@ def export_report():
 def open_report():
     try:
         page = export_report()
-        if not webbrowser.open(page.as_uri()):
+        if not webbrowser.open(page.as_uri() + "#workflow"):
             unreal.log_warning("Open the report manually: " + str(page))
     except (ValueError, OSError) as exc:
         unreal.log_error("SAKI_REPORT_FAILED " + str(exc))
@@ -45,7 +45,7 @@ def install():
     panel = root.add_sub_menu("SakiProbe", "MainMenu", "SakiProbe", "Saki", "Saki Neural Renderer")
     panel.add_section("Diagnostics", "诊断")
     entry = unreal.ToolMenuEntry(name="SakiReport", type=unreal.MultiBlockType.MENU_ENTRY)
-    entry.set_label("打开本机预检与路线图")
+    entry.set_label("打开制作流程与 UE 预检")
     entry.set_tool_tip("读取当前工程声明并在 Saved/Saki 输出本地报告。不会开启或安装插件。")
     entry.set_string_command(unreal.ToolMenuStringCommandType.PYTHON, custom_type="", string=COMMAND)
     panel.add_menu_entry("Diagnostics", entry)

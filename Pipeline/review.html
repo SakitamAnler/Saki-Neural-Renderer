@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Saki · 镜头检查</title>
+<style>
+:root{color-scheme:dark;--light:#b4eddb;--border:#35434a}*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#10191d;color:#f3f6f3}
+main{width:min(1140px,92%);margin:24px auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:var(--light);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer;border:none;border-radius:7px;padding:7px 14px;background:transparent}
+nav{justify-content:flex-start;margin:17px 0;gap:6px}button:hover{background:#2b3c43}button[aria-pressed=true]{background:var(--light);color:#132724}
+small,#spec{color:#b3c0c4}small{font-size:13px}header strong{font-size:20px}strong span{font-weight:400;color:#b3c0c4}
+#scene{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#243138;--pos:44%}
+img{display:block;width:100%;max-height:72vh;object-fit:contain}#left{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#bar{position:absolute;left:var(--pos);width:2px;height:100%;top:0;background:white;box-shadow:0 0 3px #0004;pointer-events:none}
+#bar::before{content:"‹  ›";font:bold 22px/40px system-ui;letter-spacing:3px;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);width:40px;text-align:center;border-radius:50%;color:#142628;background:#fff}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#scene:focus-within{outline:3px solid var(--light);outline-offset:4px}label{position:absolute;top:12px;left:12px;color:white;border-radius:5px;padding:3px 10px;background:#132429da;font-size:13px}
+#rl{left:auto;right:12px}p{margin:14px 0 6px}footer{margin-top:19px;padding:12px 0;border-top:1px solid var(--border);font-size:13px}
+footer div{display:flex;gap:16px;flex-wrap:wrap}#meta{margin-left:auto;font-size:13px;color:var(--light)}
+[hidden]{display:none!important}@media(max-width:680px){main{margin:15px auto}button{font-size:13px;padding:6px 8px}nav{gap:4px}#meta{width:100%;margin-top:5px}label{padding:2px 6px;font-size:11px}#bar::before{line-height:32px;width:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Saki <span> / 镜头检查</span></strong><div id="spec"></div></header>
+<nav aria-label="预览模式">
+<button id="pair">同采样降噪</button><button id="clay">白模与材质</button><button id="final">高采样成图</button>
+<span id="meta"></span></nav>
+<div id="scene">
+<img id="right" alt="对照右图"><img id="left" alt="对照左图">
+<label id="ll" for="split"></label><label id="rl" for="split"></label>
+<div id="bar"></div><input id="split" type="range" min="0" max="100" value="44" aria-label="左右对照分界线">
+</div>
+<p id="caption" aria-live="polite"></p>
+<small id="evidence"></small>
+<footer><div><a id="source" href="camera.blend">Blender 工程</a><a id="fbx" href="SM_SakiCamera.fbx">UE 预览网格</a><a href="asset.json">资产检查</a><a href="render.json">渲染记录</a></div>
+<div><a href="raw.png">原始图</a><a href="filtered.png">降噪图</a><a href="beauty.png">成图原尺寸 ↗</a></div></footer>
+</main>
+<script type="application/json" id="data">__SHOT_RECORD__</script>
+<script>
+const by=id=>document.getElementById(id)
+const data=JSON.parse(by('data').textContent)
+const get=key=>data.shots.find(row=>row.pass===key)
+const sample=!!get('clay')
+const dev=get('filtered').observed
+const filterName=dev.filterReported||'降噪'
+for(const key of ['clay','fbx','source']) by(key).hidden=!sample
+by('spec').textContent=['Cycles 路径追踪',data.resolution.join(' × '),data.view,'F'+data.frame].join('   ·   ')
+const hardware=dev.hardwareRayTracing==='On'?' · 硬件光追已开启':''
+const limits=Number.isInteger(data.maxBounces)?' · 最多 '+data.maxBounces+' 次反弹':''
+by('evidence').textContent=dev.pathTracingOn+hardware+limits+'。本次验证 Blender 静帧，未运行 UE 或 DLSS。'
+function show(id){
+  for(const key of ['pair','clay','final'])by(key).setAttribute('aria-pressed',String(id===key))
+  for(const key of ['ll','rl','bar','split','left'])by(key).hidden=id==='final'
+  const a=id==='pair'?'raw':'clay'
+  const b=id==='pair'?'filtered':'beauty'
+  by('right').src=b+'.png'
+  if(id!=='final')by('left').src=a+'.png'
+  by('ll').textContent=id==='pair'?'未降噪':'白模'
+  by('rl').textContent=id==='pair'?filterName+' 降噪':'成图'
+  by('meta').textContent=(id==='clay'?get('clay').samples+' → ':'')+get(b).samples+' 次采样'
+  by('caption').textContent=id==='pair'?'两侧都使用路径追踪，只切换降噪。拖动或按方向键，看暗部颗粒、细小纹理和高光边界。':
+    id==='clay'?'先看轮廓和接触，再看材质与反射。这是制作过程对照，多个条件同时改变。':'单独查看高采样版本。与低采样图的差异包括采样数变化。'
+}
+for(const key of ['pair','clay','final'])by(key).onclick=()=>show(key)
+function move(value){
+  by('split').value=value
+  by('scene').style.setProperty('--pos',by('split').value+'%')
+}
+by('split').oninput=ev=>move(ev.target.value)
+by('split').onpointerdown=ev=>{
+  const bar=ev.currentTarget
+  bar.setPointerCapture(ev.pointerId)
+  const drag=e=>{const r=bar.getBoundingClientRect();move((e.clientX-r.left)*100/r.width)}
+  ev.preventDefault()
+  bar.focus()
+  bar.onpointermove=drag
+  bar.onlostpointercapture=()=>{bar.onpointermove=null}
+  drag(ev)
+}
+show('pair')
+</script>
+</body>
+</html>

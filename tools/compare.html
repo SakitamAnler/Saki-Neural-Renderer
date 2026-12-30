@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同帧对照 · Saki</title>
+<style>
+:root{color-scheme:dark;--paper:#f5f2e8;--muted:#b3c1c9;--line:#343d45;--accent:#efca93}
+*{box-sizing:border-box}body{margin:0;background:#111417;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--paper)}
+main{margin:clamp(14px,3vw,42px) auto 80px;width:min(94%,1320px)}[hidden]{display:none!important}
+header,.bar,.row{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:16px}.tag{font-size:12px;letter-spacing:.15em;color:var(--accent)}h1{font-size:clamp(22px,2.4vw,32px);line-height:1.4;margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:.4rem 0}p,small,#spec{color:var(--muted)}small,#spec{font-size:13px}button,a,.tagb{font:inherit;color:var(--paper);border:1px solid var(--line);padding:.38em .8em;border-radius:5px;background:#1d2328;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.42;cursor:auto}button:hover:enabled,a:hover,button[aria-current=true]{border-color:#9a8062;color:var(--accent);background:#312b25}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#screen{margin:auto;position:relative;max-height:65vh;max-width:100%;isolation:isolate;background:#06070a;overflow:hidden}
+#screen canvas,#wipe{width:100%;height:100%;display:block;margin:0;position:absolute;inset:0}
+#wipe{opacity:0;cursor:ew-resize;touch-action:pan-y}#divider{height:100%;position:absolute;top:0;left:50%;width:1px;background:#fff9;box-shadow:0 0 6px #0009}
+#divider:after{content:"‹　›";display:grid;place-items:center;width:2.5em;height:2.5em;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#101417bb;color:white;border:1px solid #fff9}
+#screen:focus-within #divider{outline:1px solid var(--accent)}
+.side{position:absolute;background:#0d131ac4;padding:.22rem .6rem;font-size:13px;top:10px;border-radius:4px}
+.left{left:10px}.right{right:10px}.bar{padding:1rem 0;gap:8px;flex-wrap:nowrap}input{min-width:0;accent-color:var(--accent);flex:auto}
+output,.data b,small,td{font-variant-numeric:tabular-nums}output{color:var(--accent);font-size:14px;text-align:right;white-space:nowrap}
+.data{margin:16px 0 21px;display:flex;gap:1rem 2.6rem;flex-wrap:wrap}.data>div{color:var(--muted)}.data b{font-size:1.55rem;display:block;font-weight:500;color:var(--paper)}
+section{margin-top:18px;border-top:1px solid var(--line);padding:16px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{font-weight:500;color:var(--muted)}td,th{text-align:right;border-bottom:1px solid var(--line);padding:.55rem 0}th:first-child,td:first-child{text-align:left}td button{color:var(--accent)}summary{cursor:pointer;color:var(--accent)}details{margin-top:1rem;max-width:58rem}
+#identity,#fail{color:var(--accent)}
+@media(max-width:650px){.data{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:10px 0}.data b{font-size:1.1rem}main{font-size:13px}header{gap:5px}.bar{gap:4px}.bar button,td button{padding:.42rem .5rem;white-space:nowrap}.side,output{font-size:12px}.side{top:6px}.left{left:6px}.right{right:6px}h2{font-size:17px}#divider:after{font-size:12px}}
+</style></head>
+<body><main>
+<header>
+<div><b class="tag">SAKI　/　A · B</b><h1>同帧对照</h1><div id="spec"></div></div>
+<a href="compare.json">查看测量记录</a></header>
+<video muted playsinline preload="auto" src="pair.mp4" hidden id="video"></video>
+<div id="screen"><canvas id="display" aria-label="左侧为基准，右侧为候选"></canvas>
+<span class="left side">基准</span><span class="right side">候选</span><div id="divider"></div>
+<input type="range" min="0" max="100" step=".1" value="50" id="wipe" aria-label="对照分界线"></div>
+<div class="bar"><button id="back" aria-label="上一帧">←</button><button id="play">播放</button><button id="next" aria-label="下一帧">→</button>
+<input id="slider" type="range" min="1" step="1" value="1" aria-label="画面帧号"><output id="frame"></output></div>
+<div class="row"><small>拖动画面分界线，方向键逐帧查看。左右共用一条无声视频。</small><small>时间戳已核对，内容对齐需目检。</small></div>
+<p id="fail" hidden role="alert">此浏览器无法解码对照，尝试用本机播放器打开 <a href="pair.mp4">左右视频</a>。</p>
+<p id="identity" hidden>两份文件的字节完全相同。请核对输入。</p>
+<section>
+<h2>先看动作，再查波动</h2>
+<div class="data">
+<div>基准亮度波动<b id="original"></b></div><div>候选亮度波动<b id="test"></b></div>
+<div>差值波动<b id="residual"></b></div><div>平均亮度差<b id="strength"></b></div>
+</div>
+<p id="scope"></p>
+<p>点镜头回看起点，点最右侧帧号检查该段差值波动最大的位置。光线变化、遮挡、字幕和视频压缩都会影响读数。</p>
+<table><thead><tr><th>镜头</th><th>起止帧</th><th>差值波动</th><th>检查帧</th></tr></thead><tbody id="cuts"></tbody></table>
+<details><summary>如何读这些数值</summary>
+<p>从两段原视频分别解码，按面积缩小，保留 16 位中间精度，亮度换算为 0 到 255。每个镜头的第一帧与最后一帧不参与计算。只在基准亮度为 8 到 243、与前后帧的亮度各相差不超过 3 的位置取样。</p>
+<p>波动取当前亮度与前后两帧均值的绝对差。先对候选和基准逐点做减法，再计算波动，就得到差值波动。平均亮度差是候选和基准之间的绝对差，可辅助判断处理强度。四项均先在帧内求平均，再对有效帧等权平均。</p>
+<p>仅凭差值无法区分真实的变化和闪烁。检查相同效果强度下的静止纹理和运动边缘，必要时回看原尺寸帧。此页无法确认引擎插件状态或原生帧编号。</p></details></section></main>
+<script>
+const data=/*COMPARE*/null;
+const el=id=>document.getElementById(id),v=el('video'),canvas=el('display'),slider=el('slider');
+const ctx=canvas.getContext('2d',{alpha:false}),{width,height,frames}=data.clip;
+const format=n=>n==null?'—':n.toFixed(3),fps=data.rate,shots=[];
+let current=1,token=0;
+canvas.width=width;canvas.height=height;slider.max=frames;
+el('screen').style.aspectRatio=width+'/'+height;
+el('screen').style.width='min(100%, '+(65*width/height)+'vh)';
+el('spec').textContent=width+' × '+height+'　 /　'+Number(fps.toFixed(3))+' fps　 /　'+frames+' 帧';
+for(const [id,key] of Object.entries({original:'base',test:'candidate',residual:'added',strength:'strength'}))el(id).textContent=format(data.total[key]);
+el('scope').textContent='检查尺寸 '+data.proxy.join(' × ')+'，共有 '+data.total.validFrames+' 帧包含可用的稳定位置。';
+el('identity').hidden=!data.sameBytes;
+function mark(n){
+ current=Math.max(1,Math.min(n,frames));slider.value=current;el('frame').value=current+' / '+frames;
+ el('back').disabled=current===1;el('next').disabled=current===frames;
+ shots.forEach(([s,b])=>b.setAttribute('aria-current',current>=s.first&&current<=s.last))
+}
+function draw(){
+ if(v.readyState<2||v.seeking)return;
+ const x=Math.round(width*Number(el('wipe').value)/100);
+ if(x)ctx.drawImage(v,0,0,x,height,0,0,x,height);
+ if(x<width)ctx.drawImage(v,width+x,0,width-x,height,x,0,width-x,height)
+}
+function pause(){v.pause();if(token&&v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(token);token=0;el('play').textContent='播放'}
+function seek(n){pause();mark(n);v.currentTime=(current-1+.15)/fps;draw()}
+function update(now,d){
+ if(v.paused||v.ended)return;
+ if(!v.seeking){mark(1+Math.round(d.mediaTime*fps));draw()}
+ token=v.requestVideoFrameCallback(update)
+}
+async function play(){
+ if(!v.paused){pause();return}
+ if(current===frames||v.ended)seek(1);
+ try{await v.play();if(v.paused)return;el('play').textContent='暂停';
+ if(v.requestVideoFrameCallback)token=v.requestVideoFrameCallback(update)
+ }catch(e){if(e.name!=='AbortError')el('fail').hidden=false}
+}
+for(const [i,s] of data.shots.entries()){
+ const row=el('cuts').insertRow();
+ function jump(name,n){const b=document.createElement('button');b.textContent=name;b.onclick=()=>seek(n);row.insertCell().append(b);return b}
+ shots.push([s,jump(String(i+1).padStart(2,'0'),s.first)]);
+ row.insertCell().textContent=s.first+' – '+s.last;row.insertCell().textContent=format(s.added);
+ if(s.peak)jump(s.peak,s.peak);else row.insertCell().textContent='—'
+}
+el('wipe').oninput=e=>{el('divider').style.left=e.target.value+'%';draw()};
+el('play').onclick=play;el('back').onclick=()=>seek(current-1);el('next').onclick=()=>seek(current+1);slider.oninput=()=>seek(+slider.value);
+v.onseeked=v.onloadeddata=draw;v.onended=()=>{pause();mark(frames);draw()};
+v.onerror=()=>{el('fail').hidden=false};if(v.error)v.onerror();
+if(!v.requestVideoFrameCallback)v.ontimeupdate=()=>{if(!v.paused){mark(Math.floor(v.currentTime*fps)+1);draw()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(current+(e.key==='ArrowLeft'?-1:1))}
+});
+mark(1);draw();
+</script></body></html>

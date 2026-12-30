@@ -14,9 +14,11 @@
 *.exr
 *.png
 !docs/media/roadmap.png
+!docs/media/camera.png
 *.jpg
 *.jpeg
 *.webp
+!docs/media/focus.webp
 *.gif
 *.mov
 *.mp4

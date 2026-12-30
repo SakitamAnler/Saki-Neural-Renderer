@@ -2,11 +2,11 @@
 
 ## Sub-features
 
-八个验证项、工程声明、项目路线和发现范围。
+制作路线、八个引擎验证项、工程声明与扫描范围。
 
 ## How to get to it (user POV)
 
-运行 `$page = .\Saki.cmd report --effect rr`，打开 `$page` 的文件。报表和 `preflight.json` 应在同一目录。双击根目录的 `Saki.cmd` 会请求打开报告，缺少运行环境时只打开静态规划页。
+运行 `$page = .\Saki.cmd report --effect rr`，打开 `$page` 的文件。报表和 `preflight.json` 应在同一目录。先从制作路线选择资产类型、用途和效果，核对条件步骤和复制的指令。双击根目录的 `Saki.cmd` 会请求打开报告，缺少运行环境时只打开静态规划页。
 
 ## Driving it with Playwright
 

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐帧审片 · Saki</title>
+<style>
+:root{color-scheme:dark;--gold:#e4c591}*{box-sizing:border-box}body{margin:0;background:#101317;color:#ecebe6;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1280px,94vw);margin:clamp(15px,3vw,44px) auto}header,.row,nav{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:1rem}h1{font-size:clamp(20px,3vw,29px);margin:0 0 5px}small,#meta{font-size:13px;color:#b9c3cf}video,img{width:100%;display:block;max-height:67vh;object-fit:contain;background:#090a0c}[hidden]{display:none!important}nav{padding:.9em 0;border-top:1px solid #343941}button,a{padding:.46rem .78rem;background:#1d2229;border:1px solid #393f47;border-radius:.43em;text-decoration:none;color:#ecebe6;font:inherit}button{cursor:pointer}button:hover,button[aria-current=true],a:hover{background:#38322b;border-color:var(--gold);color:#ffdfa7}input{min-width:100px;flex:1;accent-color:var(--gold)}.row{margin:.8em 0}output{color:var(--gold);font-variant-numeric:tabular-nums}b{letter-spacing:.14em;font-size:12px;color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid #ecc776}
+#camera{overflow-wrap:anywhere;min-width:0}#meta,output{font-variant-numeric:tabular-nums}#full{margin-left:auto}.detail{border-bottom:0}time{color:#bdc4cb}nav{gap:.6rem}.scrub{flex-wrap:nowrap}.scrub input{min-width:0;width:100%}.scrub output{min-width:7.1em;text-align:right}input:focus-visible{outline:2px solid var(--gold)}.hint{display:block;max-width:70em}button:disabled{opacity:.48;cursor:auto}
+@media(max-width:600px){.row{gap:.4rem}header{margin-bottom:8px;gap:0}.detail{display:grid;grid-template-columns:1fr max-content;gap:.25rem}.detail #meta{grid-area:2 / 1 / 3 / 3}.detail a{font-size:13px}.row button,nav button{padding:.5rem .64rem}.scrub output{font-size:13px;min-width:6em;white-space:nowrap}h1{margin-bottom:0}b{font-size:10px}}
+</style>
+<main><header><div><b>SAKI　/　FILM</b><h1>逐帧审片</h1><small id="spec"></small></div><div class="row"><button id="movie">播放视频</button><a href="film.json">渲染记录</a></div></header>
+<video id="film" controls playsinline preload="metadata" hidden></video>
+<img id="plate" alt="当前帧">
+<div class="row scrub"><button id="prev" aria-label="上一帧">←</button><input id="bar" type="range" aria-label="帧号"><button id="next" aria-label="下一帧">→</button><output id="frame"></output></div>
+<div class="row detail"><strong id="camera"></strong><span id="meta"></span><a id="full">查看原帧 ↗</a></div>
+<nav id="cuts" aria-label="跳到镜头首帧"></nav>
+<small class="hint">方向键逐帧查看。剪接处先检查视线和动作，再看光线、景深与轮廓有无突变。光圈和对焦距离均为场景内的设置值。使用自定义比例时，需要按建模比例换算。</small></main>
+<script>
+const m=/*FRAMES*/null;
+const el=id=>document.getElementById(id),fps=m.fps[0]/m.fps[1],video=el('film'),bar=el('bar'),plate=el('plate'),btn=el('movie')
+let frame=m.first,starts=[];
+bar.min=m.first;bar.max=m.last;
+el('spec').textContent=m.frames.length+' 帧　/　'+Number(fps.toFixed(3))+' fps　/　'+(m.frames.length/fps).toFixed(2)+' 秒';
+if(m.video){video.src='review.mp4'}else btn.hidden=true
+m.frames.forEach((f,i)=>{
+ if(i&&f[1]===m.frames[i-1][1])return;
+ const b=document.createElement('button'),n=m.first+i;
+ b.textContent='镜头 '+(starts.length+1)+'　·　'+n;b.title=f[1];b.onclick=()=>still(n);
+ starts.push([n,b]);el('cuts').append(b);
+})
+function seek(n){
+ frame=Math.max(m.first,Math.min(n,m.last));const [file,cam,mm,dist,aperture,kind]=m.frames[frame-m.first];
+ bar.value=frame;el('frame').value=frame+' / '+m.last;el('camera').textContent=cam;
+ const number=v=>Number(v.toPrecision(4)).toString();
+ const lens=kind==='ORTHO'?'正交':mm.toFixed(1)+' mm';
+ el('meta').textContent=lens+(aperture==null?'　景深关闭':'　ƒ/'+number(aperture)+(dist===null?'　对焦目标由场景控制':'　对焦距离 '+number(dist)));
+ el('prev').disabled=frame===m.first;el('next').disabled=frame===m.last;
+ el('full').href='../'+file;
+ starts.forEach(([k,b],i)=>b.setAttribute('aria-current',frame>=k&&(!starts[i+1]||frame<starts[i+1][0])))
+}
+function still(n){
+ video.pause();video.hidden=true;plate.hidden=false;btn.textContent='播放视频';
+ seek(n);plate.src=el('full').href;plate.alt='第 '+frame+' 帧';
+}
+btn.onclick=()=>{if(!video.hidden)return still(frame);video.hidden=false;plate.hidden=true;
+ btn.textContent='单帧模式';video.currentTime=(frame===m.last?0:frame-m.first)/fps;video.play().catch(()=>still(frame))}
+function follow(now,meta){
+ if(video.hidden||video.paused||video.ended)return;
+ if(!video.seeking)seek(m.first+Math.round(meta.mediaTime*fps));
+ video.lastCallback=video.requestVideoFrameCallback(follow)
+}
+if(video.requestVideoFrameCallback)video.onplaying=()=>{
+ if(video.lastCallback)video.cancelVideoFrameCallback(video.lastCallback);
+ video.lastCallback=video.requestVideoFrameCallback(follow)
+};
+else video.ontimeupdate=()=>{if(!video.hidden)seek(m.first+Math.floor(video.currentTime*fps+.0001))};
+video.onpause=video.onseeked=()=>{if(!video.hidden)seek(m.first+Math.floor(video.currentTime*fps+.0001))};
+video.onended=()=>{if(!video.hidden)seek(m.last)};
+el('prev').onclick=()=>still(frame-1);el('next').onclick=()=>still(frame+1);bar.oninput=()=>still(+bar.value)
+document.onkeydown=e=>{if(e.target===bar||e.target===video)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();still(frame+(e.key==='ArrowLeft'?-1:1))}};still(m.first);
+</script></html>

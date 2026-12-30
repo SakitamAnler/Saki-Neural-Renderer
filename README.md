@@ -1,53 +1,59 @@
 # Saki Neural Renderer
 
-**在 Unreal Engine 里看清每一束头发，弄明白每一次画质变化。**
+**从建模到交付，让角色、道具和场景在目标镜头里成立。**
 
-[项目路线](ROADMAP.md) · [实际操作](docs/quickstart.md) · [工程设计](docs/architecture.md) · [验收方法](docs/validation.md) · [技能用法](docs/skills.md)
+[开始制作](docs/workflow.md) · [技能用法](docs/skills.md) · [建模检查](docs/modeling.md) · [电影布光](docs/lighting.md) · [NVIDIA 接入](docs/nvidia.md) · [逐帧审片](docs/film.md) · [开发路线](ROADMAP.md)
 
-> **0.1 · 预检可用**　UE 编辑器菜单、命令行和离线报告已实现。还没有接入 NVIDIA 渲染功能。第一组镜头会先拍两遍原生画面，测出发丝本身造成的差异。
+[![可复建的 R/01 相机。点击查看白模、材质、光照和路径追踪的复现实验。](docs/media/camera.png)](docs/sample.md)
 
-角色转头时，额前的一簇头发忽然截断，可能是碰撞、遮挡、时间累积，也可能是两次回放时发丝已经不在原位。Saki 从同机位回放入手，让美术可以放大看发尖、耳后和瞳孔，让开发可以追到那一帧执行了什么。
+*R/01 · 用代码搭建的可编辑三维样件。Blender Cycles 路径追踪，OptiX 硬件加速及降噪，1600 × 1000，320 次采样。[重做这一镜](docs/sample.md)*
 
-[![Saki Lab 离线路线页。宿主预检已经可用，其余步骤依次验证。](docs/media/roadmap.png)](ROADMAP.md)
+## 从你手上的素材开始
 
-## 先看效果路线
-
-| 要看的地方 | 对照方法 | 判断依据 |
+| 手上有什么 | 第一步 | 拿到什么 |
 | --- | --- | --- |
-| 额前刘海和睫毛 | 同尺寸原生抗锯齿 ↔ DLAA | 转头时发尖是否消失，瞳孔有没有残影 |
-| 耳后发根、花饰反射 | 固定光追路径，比较两种降噪结果 | 发根暗斑是否跟着光线移动，金属是否闪烁 |
-| 皮肤和眼白 | 原生 ↔ 只调整选中的材质区 | 不该改变的区域有没有被压暗 |
-| 马尾和游戏界面 | 同一次运动，分开统计渲染帧和显示帧 | 补出的帧是否真的显示，边缘和文字是否稳定 |
+| 一张设定图或一份需求 | [建制作单](docs/workflow.md) | 按角色、道具或场景选择步骤，列出交付物和需要返工的条件 |
+| 已有 Blender 工程 | [检查模型](docs/modeling.md) | 几何与绑定记录、六个视角的白模、移开部件后的对照 |
+| 能出图的场景 | [先定光，再验证渲染](docs/lighting.md) | 同采样降噪滑动对照、高采样静帧和分段运行记录 |
+| 已有动作或两段同机位视频 | [拍摄多镜头](docs/film.md) · [查闪烁](docs/compare.md) | 逐帧序列、可续拍的记录、原片与候选的同帧对照 |
+| 要进 Unreal Engine | [导出与导入](docs/delivery.md) · [本机预检](docs/quickstart.md) | 示例网格交接核验、工程和插件清单、实时与成片的独立验收路线 |
 
-**先看规划**　下载后直接打开[离线路线页](Lab/Plugins/SakiProbe/Content/Report/index.html)。GitHub 上的同一文件显示源码，也可以直接阅读[路线图](ROADMAP.md)。
+### 用 Codex
 
-**在本机检查**　Windows 下双击 [Saki.cmd](Saki.cmd)。有匹配的 UE 自带 Python 时会生成并打开报告，缺少运行环境时会打开离线路线页。
+在仓库根目录开启会话，输入 [`$saki`](.agents/skills/saki/SKILL.md)。写清源文件、想看的效果和用途。无需先安装一整套第三方技能。
 
-**在 UE 里用**　用 UE 5.9 打开 [SakiLab](Lab/SakiLab.uproject)。空地图是预期行为。在顶部选择 **Saki → 打开本机预检与路线图**。想从终端检查，可在仓库根目录执行以下命令。
-
-```powershell
-.\Saki.cmd doctor
-.\Saki.cmd report
-.\Saki.cmd next
+```text
+$saki 我要做一段夜景角色特写。先查模型的轮廓和分层，再做柔光与强逆光两版。
+保持同机位，先交可编辑的 Blender 工程和静帧，列出进入 UE 还要做什么。
 ```
 
-脚本优先使用本机 UE 自带的 Python。`report` 返回可直接打开的 HTML 路径。若想只读检查自己的工程，或在没有 UE 的机器上验证仓库，见[操作指南](docs/quickstart.md)。
+需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](.agents/skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$verify-saki`](.agents/skills/verify-saki/SKILL.md)。[更多例子和可选技能](docs/skills.md)
 
-## 如何读结果
+### 直接操作
 
-**找到描述文件 → 当前环境支持 → 指定帧执行 → 进入目标画面**。首次预检只覆盖第一项。显卡名称、帧率上涨、菜单勾选和外部截图都无法独自证明后面三项。
+Windows 双击 [Saki.cmd](Saki.cmd) 打开制作流程。下载仓库后也能用浏览器直接打开[离线页面](Lab/Plugins/SakiProbe/Content/Report/index.html#workflow)，选择交付方式，点开步骤并复制提示词。GitHub 预览 HTML 时只显示源码。
 
-| 入口 | 现在能做什么 |
-| --- | --- |
-| [SakiProbe](Lab/Plugins/SakiProbe) | 列出 UE 构建、设备、相关插件文件和部分工程声明 |
-| [隔离宿主](Lab) | 在空白工程验证编辑器入口，保留原项目的材质和设置 |
-| [验收技能](.agents/skills/verify-saki/SKILL.md) | 用 `$verify-saki` 复跑预检、离线报告和编辑器自检 |
-| [实现任务](.scratch/renderer/issues)与[待定问题](.scratch/decisions/map.md) | 了解下一步可以做什么、哪些选择还需要证据 |
+有 Python 3.11+ 可在根目录运行以下命令。第一条只生成计划，第二条需要 Blender 5.3 和支持 OptiX 的 NVIDIA 环境。
 
-## 接入边界
+```powershell
+python -B saki.py plan --kind prop --delivery still --effect optix
+python -B saki.py sample --device optix --width 1600 --samples 12 --final-samples 320 --open
+```
 
-- 引擎内的分区调色、外部 Magpie 参考和 NVIDIA 原生渲染分别验收。外置档位可以帮助确定审美方向。
-- 初选 NVIDIA 官方 UE 插件，先核对精确构建。光线重建、帧生成与 DLSS 5 神经渲染各有独立前提。见[兼容性与来源](docs/nvidia.md)。
-- 工程不包含用户角色、采集视频、厂商 SDK 或运行库。复现方式和数据边界见[贡献指南](CONTRIBUTING.md)。
+只有 CPU 也能试做。运行 `python -B saki.py sample --device cpu --width 640 --samples 4 --final-samples 24 --open`。已安装 UE 5.9 的 Windows 用户可以用 `.\Saki.cmd` 代替 `python -B saki.py`。[安装和排错](docs/quickstart.md)
 
-项目以同机位的实测结果作为交付依据。形状穿插、缺发和错误的发根归属仍要回到 Groom 处理。
+## 先看四秒钟
+
+[![取景窗、镜圈刻字和弧线运镜，点击看复建步骤](docs/media/focus.webp)](docs/film.md)
+
+**一台相机，两种拍法。** 先看蓝色取景窗，再看镜圈上的字。切到第二镜，跟着反光绕过机身。完整示例生成可编辑场景和 96 帧图像，保留每帧的光圈、焦点、设备与运行记录。
+
+[复建动画](docs/film.md)　·　[对照两段视频](docs/compare.md)　·　[验证防闪](docs/temporal.md)　·　[阅读拍摄脚本](Pipeline/blender/focus.py)
+
+## 目前能做到哪一步
+
+**0.2 · 可运行的制作流程**　制作单会记录审看过的文件，上游内容改变后提醒复查。Blender 能生成示例、检查已有工程、拍摄静帧或多镜头序列，逐帧核验 Cycles 实际采样和设备。SakiLab 已用 UE 5.9 验证菜单与样件的临时 FBX 导入，检查尺寸、材质槽和 UV 通道。
+
+**NVIDIA 实测边界**　上图来自 Blender 的 OptiX 路径。UE 的 DLAA、DLSS 超分、光线重建、帧生成和神经渲染各有独立的运行条件，当前仅提供预检与验证计划。角色绑定与模拟需在对应制作工具里完成。[核对证据](docs/validation.md)
+
+项目不会附带私人模型、厂商运行库或本机日志。开发者可按[分工和架构](docs/architecture.md)查看入口，运行 `python -B saki.py next` 查看待办，运行 `python -B saki.py check` 验证离线功能。[贡献指南](CONTRIBUTING.md)
