@@ -4,8 +4,8 @@
 
 <h1 align="center">
   <a href="docs/reply.md"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/reply-still.webp">
-    <img src="assets/saki/reply.webp" width="100%" alt="Saki Neural Renderer · 回信。绯雪望向山谷，灯火爬上高塔，眼底映出暖光。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/layers-still.webp">
+    <img src="assets/saki/layers.webp" width="100%" alt="Saki Neural Renderer · 绯雪。从原始发片到分束毛发、皮肤和雪光，经过 UE 的 DLSS 超分画面，停在 Blender 暖光特写。">
   </picture></a>
 </h1>
 

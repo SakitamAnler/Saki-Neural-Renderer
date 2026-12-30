@@ -20,6 +20,8 @@
 *.webp
 !docs/media/focus.webp
 # Curated silent renders only
+!assets/saki/layers.webp
+!assets/saki/layers-still.webp
 !assets/saki/reply.webp
 !assets/saki/reply-still.webp
 !assets/saki/valley.webp

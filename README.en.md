@@ -4,8 +4,8 @@
 
 <h1 align="center">
   <a href="docs/reply.md"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/reply-still.webp">
-    <img src="assets/saki/reply.webp" width="100%" alt="Saki Neural Renderer · The Reply. Feixue watches the tower light up across the valley.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/layers-still.webp">
+    <img src="assets/saki/layers.webp" width="100%" alt="Saki Neural Renderer · Feixue. Mesh hair, Groom, skin and snowlight, a DLSS SR shot in Unreal and a warm close-up in Blender Cycles.">
   </picture></a>
 </h1>
 
