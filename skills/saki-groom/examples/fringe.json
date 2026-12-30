@@ -1,0 +1,131 @@
+{
+  "schema": "saki.groom/1",
+  "zones": [
+    {
+      "name": "Fringe_Left",
+      "example_lock": {
+        "offset_mm": [
+          -9,
+          1.3,
+          1.8
+        ],
+        "bend": 1.7
+      },
+      "count": 64,
+      "samples": 55,
+      "guide_stride": 4,
+      "copies": 5,
+      "spread_mm": 0.248,
+      "width_mm": 0.115,
+      "taper": 0.19,
+      "color_linear": [
+        0.67,
+        0.69,
+        0.76
+      ],
+      "colliders": [
+        {
+          "center_mm": [
+            0,
+            -21,
+            2
+          ],
+          "radii_mm": [
+            22,
+            7.2,
+            5.2
+          ],
+          "outward": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fringe_Centre",
+      "example_lock": {
+        "offset_mm": [
+          0,
+          -0.3,
+          -0.5
+        ],
+        "bend": -1.12
+      },
+      "count": 80,
+      "samples": 55,
+      "guide_stride": 4,
+      "copies": 5,
+      "spread_mm": 0.248,
+      "width_mm": 0.115,
+      "taper": 0.19,
+      "color_linear": [
+        0.67,
+        0.69,
+        0.76
+      ],
+      "colliders": [
+        {
+          "center_mm": [
+            0,
+            -21,
+            2
+          ],
+          "radii_mm": [
+            22,
+            7.2,
+            5.2
+          ],
+          "outward": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fringe_Right",
+      "example_lock": {
+        "offset_mm": [
+          9,
+          -0.3,
+          5.9
+        ],
+        "bend": 3.2
+      },
+      "count": 48,
+      "samples": 55,
+      "guide_stride": 4,
+      "copies": 5,
+      "spread_mm": 0.248,
+      "width_mm": 0.115,
+      "taper": 0.19,
+      "color_linear": [
+        0.67,
+        0.69,
+        0.76
+      ],
+      "colliders": [
+        {
+          "center_mm": [
+            0,
+            -21,
+            2
+          ],
+          "radii_mm": [
+            22,
+            7.2,
+            5.2
+          ],
+          "outward": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

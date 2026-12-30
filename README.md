@@ -1,59 +1,157 @@
-# Saki Neural Renderer
+<p align="right">
+  <a href="docs/reply.md">《回信》镜头拆解</a>　·　<a href="README.en.md" lang="en">English</a>
+</p>
 
-**从建模到交付，让角色、道具和场景在目标镜头里成立。**
+<h1 align="center">
+  <a href="docs/reply.md"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/reply-still.webp">
+    <img src="assets/saki/reply.webp" width="100%" alt="Saki Neural Renderer · 回信。绯雪望向山谷，灯火爬上高塔，眼底映出暖光。">
+  </picture></a>
+</h1>
 
-[开始制作](docs/workflow.md) · [技能用法](docs/skills.md) · [建模检查](docs/modeling.md) · [电影布光](docs/lighting.md) · [NVIDIA 接入](docs/nvidia.md) · [逐帧审片](docs/film.md) · [开发路线](ROADMAP.md)
+**Saki Neural Renderer**　从三维建模到动画成片。用 Blender 制作角色与场景，在 Unreal Engine 里重演同一个镜头。
 
-[![可复建的 R/01 相机。点击查看白模、材质、光照和路径追踪的复现实验。](docs/media/camera.png)](docs/sample.md)
+## 快速安装
 
-*R/01 · 用代码搭建的可编辑三维样件。Blender Cycles 路径追踪，OptiX 硬件加速及降噪，1600 × 1000，320 次采样。[重做这一镜](docs/sample.md)*
+装好 Git 和 [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start)，在项目目录打开终端，运行下面的命令。
 
-## 从你手上的素材开始
+~~~sh
+npx skills add SakitamAnler/Saki-Neural-Renderer -a codex
+~~~
 
-| 手上有什么 | 第一步 | 拿到什么 |
-| --- | --- | --- |
-| 一张设定图或一份需求 | [建制作单](docs/workflow.md) | 按角色、道具或场景选择步骤，列出交付物和需要返工的条件 |
-| 已有 Blender 工程 | [检查模型](docs/modeling.md) | 几何与绑定记录、六个视角的白模、移开部件后的对照 |
-| 能出图的场景 | [先定光，再验证渲染](docs/lighting.md) | 同采样降噪滑动对照、高采样静帧和分段运行记录 |
-| 已有动作或两段同机位视频 | [拍摄多镜头](docs/film.md) · [查闪烁](docs/compare.md) | 逐帧序列、可续拍的记录、原片与候选的同帧对照 |
-| 要进 Unreal Engine | [导出与导入](docs/delivery.md) · [本机预检](docs/quickstart.md) | 示例网格交接核验、工程和插件清单、实时与成片的独立验收路线 |
+在同一项目新开 Codex 会话，附上素材，输入技能名和你的要求。想从头做到成片，直接用 `$saki`。
 
-### 用 Codex
+- [**`$saki`**](#saki)　制作角色、道具与场景，安排材质、绑定、布光和拍摄。
+- [**`$saki-groom`**](#saki-groom)　把发片做成分组毛发，修刘海穿插和耳后露底。
+- [**`$saki-performance`**](#saki-performance)　让视线、表情和镜头一起讲故事，测试 MetaHuman Animator。
+- [**`$saki-nvidia`**](#saki-nvidia)　实测路径追踪、超分和帧生成，核对每项效果的开关。
+- [**`$saki-verify`**](#saki-verify)　同机位复拍，逐帧查找闪烁、穿插和导入差异。
 
-在仓库根目录运行 `npx skills add . -a codex`，新开会话后输入 [`$saki`](skills/saki/SKILL.md)。写清源文件、想看的效果和用途。无需先安装一整套第三方技能。
+<details>
+<summary>只安装一个技能</summary>
 
-```text
-$saki 我要做一段夜景角色特写。先查模型的轮廓和分层，再做柔光与强逆光两版。
-保持同机位，先交可编辑的 Blender 工程和静帧，列出进入 UE 还要做什么。
-```
+把末尾的技能名换成上面任意一个，去掉 `$`。
 
-需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$saki-verify`](skills/saki-verify/SKILL.md)。[更多例子和可选技能](docs/skills.md)
+~~~sh
+npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill saki-groom
+~~~
 
-### 直接操作
+</details>
 
-Windows 双击 [Saki.cmd](Saki.cmd) 打开制作流程。下载仓库后也能用浏览器直接打开[离线页面](Lab/Plugins/SakiProbe/Content/Report/index.html#workflow)，选择交付方式，点开步骤并复制提示词。GitHub 预览 HTML 时只显示源码。
+<details>
+<summary>第一次使用要准备什么</summary>
 
-有 Python 3.11+ 可在根目录运行以下命令。第一条只生成计划，第二条需要 Blender 5.3 和支持 OptiX 的 NVIDIA 环境。
+安装技能后，建模和渲染仍使用本机软件。想运行完整的制作工具，先下载仓库。有 Python 3.11+ 即可试跑下列命令。
 
-```powershell
-python -B saki.py plan --kind prop --delivery still --effect optix
-python -B saki.py sample --device optix --width 1600 --samples 12 --final-samples 320 --open
-```
+~~~sh
+git clone https://github.com/SakitamAnler/Saki-Neural-Renderer.git
+cd Saki-Neural-Renderer
+python -B saki.py groom --case
+python -B saki.py evidence --demo
+python -B saki.py check
+~~~
 
-只有 CPU 也能试做。运行 `python -B saki.py sample --device cpu --width 640 --samples 4 --final-samples 24 --open`。已安装 UE 5.9 的 Windows 用户可以用 `.\Saki.cmd` 代替 `python -B saki.py`。[安装和排错](docs/quickstart.md)
+- [环境配置](docs/quickstart.md) · Windows 装有 UE 5.9 时，双击 [Saki.cmd](Saki.cmd) 打开本地制作页。
+- [相机样件](docs/sample.md) · 用 Blender 和 CPU 也能试做。示例可从代码重建。
+- [分区发束](docs/saki-groom.md) · 练习使用自带的示例网格。绯雪仅展示精选画面，模型、贴图、毛发缓存和厂商运行库不随仓库分发。
 
-## 先看四秒钟
+</details>
 
-[![取景窗、镜圈刻字和弧线运镜，点击看复建步骤](docs/media/focus.webp)](docs/film.md)
+## Saki
 
-**一台相机，两种拍法。** 先看蓝色取景窗，再看镜圈上的字。切到第二镜，跟着反光绕过机身。完整示例生成可编辑场景和 96 帧图像，保留每帧的光圈、焦点、设备与运行记录。
+<p align="center">
+  <a href="docs/workflow.md"><img src="assets/saki/valley.webp" width="740" alt="从绯雪肩后望向飘雪的山谷，檐铃和远处的塔出现在同一条视线上。"></a>
+</p>
 
-[复建动画](docs/film.md)　·　[对照两段视频](docs/compare.md)　·　[验证防闪](docs/temporal.md)　·　[阅读拍摄脚本](Pipeline/blender/focus.py)
+从一张设定图、一份模型或一段没做完的镜头开始。先确定观众要看清什么，再决定哪里需要细做。
 
-## 目前能做到哪一步
+~~~text
+$saki 我有一个角色模型，想拍一段雪夜等信的戏。
+先拍她看向山谷，再让远处的塔窗一盏盏亮起来。
+把场景搬进 UE，给我看能实时播放的版本。
+~~~
 
-**0.2 · 可运行的制作流程**　制作单会记录审看过的文件，上游内容改变后提醒复查。Blender 能生成示例、检查已有工程、拍摄静帧或多镜头序列，逐帧核验 Cycles 实际采样和设备。SakiLab 已用 UE 5.9 验证菜单与样件的临时 FBX 导入，检查尺寸、材质槽和 UV 通道。
+<p align="center">
+  <a href="docs/workflow.md">制作教程</a> · <a href="docs/modeling.md">建模</a> · <a href="docs/lighting.md">电影布光</a> · <a href="docs/reply.md">镜头拆解</a> · <a href="skills/saki/">源码</a>
+</p>
 
-**NVIDIA 实测边界**　上图来自 Blender 的 OptiX 路径。UE 的 DLAA、DLSS 超分、光线重建、帧生成和神经渲染各有独立的运行条件，当前仅提供预检与验证计划。角色绑定与模拟需在对应制作工具里完成。[核对证据](docs/validation.md)
+## Saki Groom
 
-项目不会附带私人模型、厂商运行库或本机日志。开发者可按[分工和架构](docs/architecture.md)查看入口，运行 `python -B saki.py next` 查看待办，运行 `python -B saki.py check` 验证离线功能。[贡献指南](CONTRIBUTING.md)
+<p align="center">
+  <a href="docs/saki-groom.md"><img src="assets/saki-groom/front.webp" width="740" alt="绯雪正面头像，同一机位与灯光。左侧原发片，右侧分六组制作的 Groom 毛发。"></a>
+</p>
+
+**左边是原发片，右边是 Groom。** 看刘海怎样分束，光怎样沿着发丝落到鬓角。没有角色模型也可以用三束刘海试做。
+
+~~~text
+$saki-groom 保留原发型，把刘海和马尾分开做。
+先给我看正面头像对照。转头时别让发梢穿过眉骨。
+导入 UE 后再查一遍，确认没有多出一层头发。
+~~~
+
+<p align="center">
+  <a href="docs/saki-groom.md">制作教程</a> · <a href="assets/saki-groom/front.webp">放大对比</a> · <a href="skills/saki-groom/examples/fringe.json">试做刘海</a> · <a href="skills/saki-groom/">源码</a>
+</p>
+
+## Saki Performance
+
+<p align="center">
+  <a href="docs/reply.md"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki-performance/chime-still.webp">
+    <img src="assets/saki-performance/chime.webp" width="740" alt="从风铃的红穗拉焦到绯雪的眼睛，她抬眼看向远方。">
+  </picture></a>
+</p>
+
+《回信》用了六个镜头。檐铃引出视线，塔灯给出答案。正片保留手工表演，MetaHuman Animator 单独做音频与单目画面测试。
+
+~~~text
+$saki-performance 让她先听见铃响，再抬眼找声音的方向。
+等她认出远处的信号，嘴角才有一点变化。
+先看这段无声表演能不能讲清楚。
+~~~
+
+<p align="center">
+  <a href="docs/reply.md">六镜头拆解</a> · <a href="docs/reply.md#第-226-帧">同帧对照</a> · <a href="skills/saki-performance/">技能说明</a>
+</p>
+
+## Saki NVIDIA
+
+<p align="center">
+  <a href="assets/saki-nvidia/cycles-226.webp"><img src="assets/saki-nvidia/cycles-226.webp" width="49%" alt="左图，第 226 帧，Blender Cycles 使用 OptiX。"></a>
+  <a href="assets/saki-nvidia/ue-226.webp"><img src="assets/saki-nvidia/ue-226.webp" width="49%" alt="右图，第 226 帧，Unreal Engine 5.9 使用 DLSS 超分。"></a>
+</p>
+
+**左图 Blender Cycles，右图 Unreal Engine 5.9。** 点图放大，比较眼睛里的反射、发梢透光和背景散景。另一次实时测试记录到 DLSS 超分和 2 倍帧生成。DLSS 5 神经渲染仍待验证。
+
+~~~text
+$saki-nvidia 固定镜头，依次测试原生、超分和两倍帧生成。
+告诉我哪些功能真正跑起来了，哪些只是在设置里打开了。
+~~~
+
+<p align="center">
+  <a href="docs/nvidia.md">接入教程</a> · <a href="skills/saki-nvidia/references/present.md">帧生成实测</a> · <a href="docs/reply.md">DLSS 5 测试计划</a> · <a href="skills/saki-nvidia/">源码</a>
+</p>
+
+## Saki Verify
+
+<p align="center">
+  <a href="docs/film.md"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/camera.png">
+    <img src="docs/media/focus.webp" width="670" alt="用仓库自带的相机样件复拍，检查取景窗、镜圈刻字和反光。">
+  </picture></a>
+</p>
+
+用自带的 R/01 相机复拍四秒动画。拿到自己的片子，也可以定位到某一帧，检查小字、反光或细发有没有闪动。
+
+~~~text
+$saki-verify 我有原片和优化版。先把相同镜头对齐，
+指出从哪一帧开始出现闪烁，再给我看前后对照。
+~~~
+
+<p align="center">
+  <a href="docs/verification.md">复验手册</a> · <a href="docs/compare.md">同帧对照</a> · <a href="docs/temporal.md">防闪测试</a> · <a href="skills/saki-verify/">源码</a>
+</p>
+
+---
+
+[技能联动](docs/skills.md) · [项目架构](docs/architecture.md) · [开发路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [回到安装](#快速安装)

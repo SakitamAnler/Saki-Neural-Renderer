@@ -1,0 +1,78 @@
+{
+  "schema": "saki.groom-counts/1",
+  "label": "Feixue | Nape E | Reply",
+  "zones": [
+    {
+      "group": 0,
+      "name": "Fringe",
+      "zh": "刘海",
+      "strands": 11850,
+      "guides": 592,
+      "samples": 55,
+      "base_width_cm": 0.0115,
+      "taper": 0.19,
+      "deflection_cm": 0.099,
+      "phase_rad": 0
+    },
+    {
+      "group": 1,
+      "name": "FaceFrame",
+      "zh": "耳前长发",
+      "strands": 11160,
+      "guides": 558,
+      "samples": 57,
+      "base_width_cm": 0.0124,
+      "taper": 0.17,
+      "deflection_cm": 1.78,
+      "phase_rad": 0.84
+    },
+    {
+      "group": 2,
+      "name": "Crown",
+      "zh": "冠顶与后颈",
+      "strands": 14422,
+      "guides": 240,
+      "samples": 57,
+      "base_width_cm": 0.0102,
+      "taper": 0.09,
+      "deflection_cm": 0,
+      "phase_rad": 0
+    },
+    {
+      "group": 3,
+      "name": "Ponytail",
+      "zh": "马尾主束",
+      "strands": 11100,
+      "guides": 555,
+      "samples": 108,
+      "base_width_cm": 0.014,
+      "taper": 0.125,
+      "deflection_cm": 5.33,
+      "phase_rad": 0.1
+    },
+    {
+      "group": 4,
+      "name": "Outliers",
+      "zh": "马尾外层",
+      "strands": 16420,
+      "guides": 821,
+      "samples": 108,
+      "base_width_cm": 0.0129,
+      "taper": 0.15,
+      "deflection_cm": 4.02,
+      "phase_rad": 0.74
+    },
+    {
+      "group": 5,
+      "name": "Temple",
+      "zh": "鬓角碎发",
+      "strands": 13470,
+      "guides": 673,
+      "samples": 55,
+      "base_width_cm": 0.0113,
+      "taper": 0.17,
+      "deflection_cm": 0.28,
+      "phase_rad": 0.4
+    }
+  ]
+}

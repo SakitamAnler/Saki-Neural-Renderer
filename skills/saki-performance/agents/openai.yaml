@@ -1,0 +1,4 @@
+interface:
+  display_name: "saki-performance"
+  short_description: "设计角色视线与镜头节奏，在 UE 中验证表演和 MetaHuman Animator 曲线"
+  default_prompt: "用 $saki-performance 让人物的视线跟着线索走，分别检查眨眼、对焦和反应镜头，在目标引擎里看一遍。"

@@ -19,6 +19,17 @@
 *.jpeg
 *.webp
 !docs/media/focus.webp
+# Curated silent renders only
+!assets/saki/reply.webp
+!assets/saki/reply-still.webp
+!assets/saki/valley.webp
+!assets/saki/dawn.webp
+!assets/saki-performance/chime.webp
+!assets/saki-performance/chime-still.webp
+!assets/saki-nvidia/ue-226.webp
+!assets/saki-nvidia/cycles-226.webp
+!assets/saki-groom/nape.webp
+!assets/saki-groom/front.webp
 *.gif
 *.mov
 *.mp4
@@ -48,6 +59,10 @@ Lab/Config/DefaultInput.ini
 *.ucas
 *.abc
 *.groom
+*.payload
+*.npz
+*.npy
+*.bin
 *.fbx
 *.glb
 *.gltf

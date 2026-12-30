@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.18)
+project(SakiGroom LANGUAGES CXX)
+find_package(Imath CONFIG REQUIRED)
+find_package(Alembic CONFIG REQUIRED)
+add_executable(saki-abc strand_abc.cpp)
+target_compile_features(saki-abc PRIVATE cxx_std_17)
+target_link_libraries(saki-abc PRIVATE Alembic::Alembic Imath::Imath)

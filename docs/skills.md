@@ -5,6 +5,8 @@
 | 技能 | 适合什么时机 | 交给它什么 |
 | --- | --- | --- |
 | [`$saki`](../skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
+| [`$saki-groom`](../skills/saki-groom/SKILL.md) | 从发片生成发丝，检查刘海和耳后的遮挡 | 发片、根尖方向、需要检查的帧和目标软件 |
+| [`$saki-performance`](../skills/saki-performance/SKILL.md) | 设计视线与镜头，验证面部表演 | 表演目标、角色能驱动的部位、目标镜头 |
 | [`$saki-nvidia`](../skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
 | [`$saki-verify`](../skills/saki-verify/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
 
