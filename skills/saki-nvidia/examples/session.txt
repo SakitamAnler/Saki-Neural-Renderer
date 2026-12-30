@@ -1,0 +1,6 @@
+# Synthetic data for the reader. No hardware measurement.
+LogDLSSNGXRHI: Creating   NGX DLSS Feature  SrcRect=[0x0->1280x720], DestRect=[0x0->1920x1080], DenoiseMode=Off
+LogSakiPresent: Display: Tick=30 SR=1 pct=66.667 FG=17 requested=1+1 presents=2 engineHz=30.00 slHz=0.00 Reflex=1 focus=1 ticks=30 fgTicks=30 frames=60
+LogSakiPresent: Display: Tick=61 SR=1 pct=66.667 FG=17 requested=1+1 presents=2 engineHz=31.00 slHz=61.00 Reflex=1 focus=1 ticks=31 fgTicks=31 frames=62
+LogSakiPresent: Display: Tick=91 SR=1 pct=66.667 FG=17 requested=1+1 presents=2 engineHz=30.00 slHz=60.00 Reflex=1 focus=1 ticks=30 fgTicks=30 frames=60
+LogSakiPresent: Display: Tick=122 SR=1 pct=66.667 FG=17 requested=1+1 presents=1 engineHz=31.00 slHz=53.00 Reflex=1 focus=0 ticks=31 fgTicks=0 frames=31

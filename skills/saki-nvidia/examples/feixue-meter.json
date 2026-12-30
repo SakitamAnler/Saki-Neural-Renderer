@@ -1,0 +1,43 @@
+{
+  "schema": "saki.present/1",
+  "size_pairs": [
+    {
+      "input": [
+        1694,
+        715
+      ],
+      "output": [
+        2560,
+        1080
+      ]
+    }
+  ],
+  "accepted_windows": 20,
+  "invalid_windows": 0,
+  "sr_size_and_flag_windows": 20,
+  "background_windows": 0,
+  "background_single_present_windows": 0,
+  "foreground_segments": [
+    {
+      "first_tick": 197,
+      "last_tick": 516,
+      "windows": 13,
+      "ticks": 344,
+      "present_count": 688,
+      "multiplier": 2,
+      "engine_hz_median": 24.84,
+      "streamline_hz_median": 50.14,
+      "sr_matches": true,
+      "reflex_mode_nonzero": true
+    }
+  ],
+  "sr_and_fg_observed": true,
+  "not_evaluated": [
+    "image_quality",
+    "physical_display_scanout",
+    "ray_reconstruction",
+    "dlss_5_neural_rendering",
+    "path_tracing"
+  ],
+  "input_kind": "user_log"
+}

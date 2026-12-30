@@ -47,11 +47,21 @@ def studio_cli():
     return 0
 
 
+# Keep the implementation with the installable skill. Only these entry points run.
+SKILL_COMMANDS = {
+    "evidence": "saki-nvidia/scripts/evidence.py",
+}
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
     try:
+        if sys.argv[1:2] and sys.argv[1] in SKILL_COMMANDS:
+            from runpy import run_path
+            entry = ROOT / "skills" / SKILL_COMMANDS[sys.argv[1]]
+            return run_path(str(entry))["main"](sys.argv[2:])
         if sys.argv[1:2] == ["stabilize"]:
             from tools.stabilize import cli
             return cli()
@@ -73,7 +83,7 @@ def main():
         print(f"Saki  /  {e}", file=sys.stderr)
         return 2
     parser = argparse.ArgumentParser(description="Saki | 资产制作、渲染与 UE 预检",
-        epilog="制作单用 plan、status、review。Blender 用 sample、inspect、render、film。同帧对照用 compare，防闪试验用 stabilize。Streamline 压缩包用 sdk。加 --help 查看选项。")
+        epilog="制作单用 plan、status、review。Blender 用 sample、inspect、render、film。同帧对照用 compare，防闪试验用 stabilize。Streamline 压缩包用 sdk，运行日志用 evidence。加 --help 查看选项。")
     parser.add_argument("command", choices=["doctor", "report", "check", "next"])
     parser.add_argument("--engine", type=Path, default=os.environ.get("SAKI_ENGINE"))
     parser.add_argument("--project", type=Path, default=LAB / "SakiLab.uproject")

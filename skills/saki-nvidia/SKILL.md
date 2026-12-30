@@ -7,6 +7,14 @@ description: 在 Saki 工程中验证 NVIDIA 画质路径。用于实际运行 C
 
 先确定用户想看的输出位置和要解决的视觉问题。导出静帧、游戏实时呈现、电影序列分别给结论。已指定 UE 时不可用 Blender 成图冒充接入成功。只需确认可用性时先做只读检查。
 
+在完整仓库根目录运行下文的 `saki.py` 命令。只安装本技能时，先在技能目录按[前台呈现实验](references/present.md)运行自带脚本。要用主程序，先检出 [Saki-Neural-Renderer](https://github.com/SakitamAnler/Saki-Neural-Renderer) 并核实根目录有 `saki.py`。采用本机已有依赖，不把 SDK 或用户日志上传。
+
+## 前台呈现与回退
+
+1. 读用户提供的单局记录，区分应用帧、Streamline 呈现计数和显示器实际扫描。没有计数器时按[采样方法](references/present.md)在隔离副本加入观测，保留原始基线。
+2. 在技能目录运行 `python -B scripts/evidence.py --log session.log --require-pair`。先看有效窗口数，核对源目标矩形，再报告连续前台区间与失焦区间。样例必须标明是合成输入。
+3. 联合读数只能支持对应窗口的 SR 和 FG 观察。若问 DLSS 5，另找神经渲染的官方模块、功能状态、逐帧事件和同源开关对照。缺证时明确保留待验。不要合并 RR、外置滤镜或路径追踪的结论。
+
 ## Blender 静帧
 
 1. 从仓库根目录运行 `python -B saki.py render --source "已保存的场景.blend" --device optix --samples 8 --final-samples 128`。用本地信任的场景副本。没有用户资产且只要求验证工具时使用 `sample --device optix`。详见[样件与约束](../../docs/sample.md)。

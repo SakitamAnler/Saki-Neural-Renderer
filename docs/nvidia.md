@@ -34,14 +34,31 @@ python -B saki.py sdk --source 'D:\SDK\streamline-sdk-v2.14.16.zip'
 
 ## UE 实时路径
 
-项目已提供引擎构建与插件声明盘点、编辑器入口、临时道具导入。UE 路径追踪器、硬件光追效果、DLSS 光线重建与 Blender OptiX 分别验证。UE 内的正式 NVIDIA 插件加载、能力查询和逐帧调用仍待实施。
+《回信》在独立 UE 游戏窗口中记录了 DLSS 超分辨率与帧生成。公开的 SakiLab 保留轻量预检和临时道具导入，默认无需厂商插件。要测自己的游戏，先读[采样器接入步骤](../skills/saki-nvidia/references/present.md)。
+
+### 复核绯雪的呈现计数
+
+本轮目标为 UE 5.9.0，构建 61469031，Windows DX12，RTX 5070 Ti。工程使用 DLSS 8.9.1 / NGX 310.9.16 和 Streamline 2.14.16。应用请求 Quality，NGX 报告 1694 × 715 输入和 2560 × 1080 输出。创建记录中 `DenoiseMode=Off`。支持查询列出了 RR，当前没有 RR 执行证据。
+
+[完整的脱敏统计](../skills/saki-nvidia/examples/feixue-summary.json)包含 94 个记录窗口。最长一段有 22 个连续前台窗口，635 次更新，Streamline 累计报告 1270 次呈现。两个频率的窗口中位数分别为 26.68 Hz 和 53.30 Hz。53 个后台窗口中，50 个只报告单次呈现。这些数描述这一局。场景复杂度、切换焦点和显示条件都会影响结果。
+
+[接入仓库采样器后另拍一遍](../skills/saki-nvidia/examples/feixue-meter.json)，20 个窗口中有 13 个连续稳定窗口，记录到 344 次引擎更新和 688 次呈现。两局设置中都能观察到 2×。以同一局为单位阅读，切勿把不同局的统计拼接。
+
+~~~sh
+python -B saki.py evidence --demo
+python -B saki.py evidence --log session.log --out Artifacts/observation-01.json --require-pair
+~~~
+
+第一条使用合成数据。第二条要求装有采样器的独立窗口日志。没有实际帧时序和显示器测量，不能据此推断端到端延迟或每一帧的视觉质量。离屏导出的画面只展示渲染帧。
+
+### 换一台机器复测
 
 1. 在 [NVIDIA DLSS 官方入口](https://developer.nvidia.com/rtx/dlss) 查看 UE 插件支持的具体版本和限制。核对 UE 发行渠道、构建号、插件包、目标平台和图形接口。记录所用版本的发布说明。
 2. 在隔离副本确认模块能加载，读取当前目标的能力查询和实际选择。只有文件名与开关时保留“待核实”。
 3. 先跑一次原生复拍，再从 DLAA 开始。逐步加入 SR、RR 和独立呈现测试。把执行信号和输出资源关联到同一视图、同一帧。
 4. 只有官方 UE 集成确实无法提供必要控制或观测，并且具备相应开发条件时，再评估 [Streamline](https://developer.nvidia.com/rtx/streamline)。不要让两条接入路径争用同一个渲染阶段或交换链。
 
-**版本提醒**　核对时官方入口将 UE 5.9 的 Beta 包限定在 Preview 2，另列 UE 5.8 的包。5.9 正式版需要独立核对。保持当前工程版本，不通过修改描述文件来绕过构建检查。若选择其他版本，可在新的空白宿主中用可重导的测试素材试验。
+**版本核对**　这次运行记录只对应上述引擎与本机插件。安装时同时核对构建号、目标平台、模块加载和能力查询。保留用户工程的版本。不要通过改写插件描述或替换引擎二进制绕过兼容性检查。
 
 ### 一次引擎验证如何走
 
@@ -68,7 +85,9 @@ python -B saki.py sdk --source 'D:\SDK\streamline-sdk-v2.14.16.zip'
 
 先在独立试验中验证 SR，再验证用 RR 替换原方案的试验。RR 路径检查是否重复执行了升频。[官方 RR 验收表](https://github.com/NVIDIA-RTX/Streamline/blob/main/plugins/streamline-agent-skills/skills/integrate-dlss-rr/references/validation-checklist.md)明确要求排除在 RR 后再次运行 DLSS SR 的情况。不能因为选择界面同时出现 M 和 F 就声称两种模型逐道生效。
 
-## 神经渲染独立跟踪
+## DLSS 5 神经渲染
+
+[NVIDIA 的技术说明](https://developer.nvidia.com/blog/whats-new-for-game-developers-dlss-5-with-3d-guided-neural-rendering-nvidia-ace-updates-and-new-rtx-kit-capabilities/)将 3D 引导的神经渲染单独列为渲染阶段。本片保留同镜头基线。后续取得兼容实现后，记录对应的实际输入、执行事件、输出与回退。现有 SR 和 FG 数据不能验证这个阶段。
 
 [NVIDIA 开发者论坛答复](https://forums.developer.nvidia.com/t/official-dlss-5-neural-rendering-plugin-access-for-unreal-engine-5-8-2/382731/11)说明答复时 SDK 面向合作伙伴。项目尚未确认可用的公开接入包或单独授权。涉及账号、许可证或分享限制时，先明确适用范围。该分支不阻挡其余工作。
 

@@ -1,0 +1,67 @@
+{
+  "schema": "saki.present/1",
+  "size_pairs": [
+    {
+      "input": [
+        1694,
+        715
+      ],
+      "output": [
+        2560,
+        1080
+      ]
+    }
+  ],
+  "accepted_windows": 94,
+  "invalid_windows": 0,
+  "sr_size_and_flag_windows": 94,
+  "background_windows": 53,
+  "background_single_present_windows": 50,
+  "foreground_segments": [
+    {
+      "first_tick": 201,
+      "last_tick": 397,
+      "windows": 8,
+      "ticks": 223,
+      "present_count": 446,
+      "multiplier": 2,
+      "engine_hz_median": 27.17,
+      "streamline_hz_median": 54.06,
+      "sr_matches": true,
+      "reflex_mode_nonzero": true
+    },
+    {
+      "first_tick": 529,
+      "last_tick": 1139,
+      "windows": 22,
+      "ticks": 635,
+      "present_count": 1270,
+      "multiplier": 2,
+      "engine_hz_median": 26.68,
+      "streamline_hz_median": 53.3,
+      "sr_matches": true,
+      "reflex_mode_nonzero": true
+    },
+    {
+      "first_tick": 1448,
+      "last_tick": 1478,
+      "windows": 2,
+      "ticks": 56,
+      "present_count": 112,
+      "multiplier": 2,
+      "engine_hz_median": 27.46,
+      "streamline_hz_median": 55.38,
+      "sr_matches": true,
+      "reflex_mode_nonzero": true
+    }
+  ],
+  "sr_and_fg_observed": true,
+  "not_evaluated": [
+    "image_quality",
+    "physical_display_scanout",
+    "ray_reconstruction",
+    "dlss_5_neural_rendering",
+    "path_tracing"
+  ],
+  "input_kind": "user_log"
+}
