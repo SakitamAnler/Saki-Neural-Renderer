@@ -9,7 +9,7 @@ description: 在 Saki Neural Renderer 仓库内验证制作单、Blender 样件�
 
 ## Launch
 
-先运行 `python -B saki.py next`，应列出可推进工作和待核实的问题。Windows 可用 `.\Saki.cmd next` 或 `.\Saki.ps1 next` 使用 UE 自带 Python。若系统限制脚本，诊断和报告命令用 `.\Saki.cmd`，无需更改执行策略。没有常驻服务或登录要求。只看路线可直接打开[离线页](../../../Lab/Plugins/SakiProbe/Content/Report/index.html)。
+先运行 `python -B saki.py next`，应列出可推进工作和待核实的问题。Windows 可用 `.\Saki.cmd next` 或 `.\Saki.ps1 next` 使用 UE 自带 Python。若系统限制脚本，诊断和报告命令用 `.\Saki.cmd`，无需更改执行策略。没有常驻服务或登录要求。只看路线可直接打开[离线页](../../Lab/Plugins/SakiProbe/Content/Report/index.html)。
 
 ## Doctor
 
@@ -25,7 +25,7 @@ description: 在 Saki Neural Renderer 仓库内验证制作单、Blender 样件�
 
 ## Evidence
 
-报告实际命令、退出码、目标和关键观察。命令行结果留在本地 `Artifacts`，UE 结果在 `Lab/Saved/Saki` 和 `Lab/Saved/Logs`。用本次返回的路径，核对 HTML、JSON 与日志标识。对现有工程可以比较执行前后配置和文件清单。静态预检只能支持文件线索，`-nullrhi` 不能证明画质。实测判断按[验收协议](../../../docs/validation.md)分开报告。
+报告实际命令、退出码、目标和关键观察。命令行结果留在本地 `Artifacts`，UE 结果在 `Lab/Saved/Saki` 和 `Lab/Saved/Logs`。用本次返回的路径，核对 HTML、JSON 与日志标识。对现有工程可以比较执行前后配置和文件清单。静态预检只能支持文件线索，`-nullrhi` 不能证明画质。实测判断按[验收协议](../../docs/validation.md)分开报告。
 
 ## Cleanup
 
@@ -33,4 +33,4 @@ description: 在 Saki Neural Renderer 仓库内验证制作单、Blender 样件�
 
 ## Helpers
 
-[Windows 快捷入口](../../../Saki.cmd) · [PowerShell 包装器](../../../Saki.ps1) · [编辑器脚本](../../../tools/Smoke-Editor.ps1) · [浏览器脚本](../../../tools/check-report.cjs) · [操作与参数](../../../docs/quickstart.md)
+[Windows 快捷入口](../../Saki.cmd) · [PowerShell 包装器](../../Saki.ps1) · [编辑器脚本](../../tools/Smoke-Editor.ps1) · [浏览器脚本](../../tools/check-report.cjs) · [操作与参数](../../docs/quickstart.md)

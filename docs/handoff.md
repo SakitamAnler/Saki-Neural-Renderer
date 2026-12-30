@@ -1,10 +1,10 @@
 # 从哪一步接着做
 
 1. 从仓库根目录执行 `python -B saki.py next`。读第一项可推进任务和它的前置。需要全局视角时看[路线](../ROADMAP.md)。
-2. 运行 `python -B saki.py check`，再按 [verify-saki](../.agents/skills/verify-saki/SKILL.md) 选择实际入口。
+2. 运行 `python -B saki.py check`，再按 [verify-saki](../skills/verify-saki/SKILL.md) 选择实际入口。
 3. 制作工具可从[角色动作](../.scratch/renderer/issues/19-deform.md)接手。引擎可从[原生复拍](../.scratch/renderer/issues/02-replay.md)接手。已有可复建设备与证据见[验证记录](verification.md)。离线同帧视频只能验证导出结果，不能代替引擎复拍。
 4. 涉及 NVIDIA 时先读[版本与权限](nvidia.md)。若兼容组合未确认，保留原工程和当前插件环境。
-5. 结束时给出这次实际看见的结果、如何复跑、哪些项没测。更新对应任务及[功能地图](../.agents/skills/verify-saki/features/README.md)。
+5. 结束时给出这次实际看见的结果、如何复跑、哪些项没测。更新对应任务及[功能地图](../skills/verify-saki/features/README.md)。
 
 ## 可直接交给下一次会话
 

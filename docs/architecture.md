@@ -34,7 +34,7 @@ saki.py                          命令行入口
 Saki.ps1                         Windows Python 定位
 tools/                           编辑器、网页验收和本地任务读取
 tests/                           公开接口与仓库完整性检查
-.agents/skills/                  制作、NVIDIA、复验三个项目技能
+skills/                  制作、NVIDIA、复验三个项目技能
 .scratch/                        受版本管理的规格、任务和决策问题
 ```
 

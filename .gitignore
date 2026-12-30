@@ -66,6 +66,11 @@ Lab/Config/DefaultInput.ini
 *.7z
 *.rar
 
+# Local skill installations. Source lives in skills/.
+/.agents/skills/
+/.codex/skills/
+/skills-lock.json
+
 # Developer tools
 __pycache__/
 *.py[cod]

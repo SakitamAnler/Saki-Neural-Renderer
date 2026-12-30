@@ -1,12 +1,12 @@
 # 用技能制作一镜
 
-在 Codex 中把完整仓库作为工作目录打开。当前项目随附三个技能，放在 [`.agents/skills`](../.agents/skills) 中。输入 `$saki` 选择制作入口。新下载后若列表尚未刷新，重新打开仓库开启会话，或直接指定对应的 `SKILL.md`。保留目录结构，技能会读取同一仓库里的脚本与说明。
+在仓库根目录运行 `npx skills add . -a codex`，新开会话后输入 `$saki`。也可以直接指定 [`skills`](../skills) 下的 `SKILL.md`。命令行工具在完整仓库中运行。
 
 | 技能 | 适合什么时机 | 交给它什么 |
 | --- | --- | --- |
-| [`$saki`](../.agents/skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
-| [`$saki-nvidia`](../.agents/skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
-| [`$verify-saki`](../.agents/skills/verify-saki/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
+| [`$saki`](../skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
+| [`$saki-nvidia`](../skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
+| [`$verify-saki`](../skills/verify-saki/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
 
 ## 直接用中文说
 
@@ -64,7 +64,7 @@ $saki-nvidia 这两段视频在发丝上有闪动。A 是原片，B 是录回的
 | [07:26](https://www.bilibili.com/video/BV1vfyczoE7U/?t=446) | `reframe` 找能改变设计的术语 | [术语表](../GLOSSARY.md)区分采集阶段、逐帧执行和实际呈现 |
 | [08:25](https://www.bilibili.com/video/BV1vfyczoE7U/?t=505) | `sharpen` 找更有解释力的验证 | 先拍两遍原生画面，用实际波动决定是否可以对比 |
 | [09:53](https://www.bilibili.com/video/BV1vfyczoE7U/?t=593) · [10:22](https://www.bilibili.com/video/BV1vfyczoE7U/?t=622) | `to-spec` 和 `to-tickets` | [规格](../.scratch/renderer/spec.md)加[独立可演示任务](../ROADMAP.md)，逐项写验收和依赖 |
-| [11:21](https://www.bilibili.com/video/BV1vfyczoE7U/?t=681) | `create-verification-skill` 驱动真实应用 | [功能地图](../.agents/skills/verify-saki/features/README.md)与[真实编辑器检查](../tools/Smoke-Editor.ps1) |
+| [11:21](https://www.bilibili.com/video/BV1vfyczoE7U/?t=681) | `create-verification-skill` 驱动真实应用 | [功能地图](../skills/verify-saki/features/README.md)与[真实编辑器检查](../tools/Smoke-Editor.ps1) |
 | [14:20](https://www.bilibili.com/video/BV1vfyczoE7U/?t=860) | 从公共入口验证行为 | [命令行测试](../tests/test_cli.py)检查误报、未知与失败输出 |
 | [15:35](https://www.bilibili.com/video/BV1vfyczoE7U/?t=935) | `handoff` 和 `bro` | [接班入口](handoff.md)只保留该读的文件和命令，面向美术说明看哪里 |
 | [17:29](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1049) · [17:53](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1073) | `correct` 和 `retro` 把反复出现的问题落实到工程 | 静态记录不含将能力提升为已执行的入口，保留失败样例 |

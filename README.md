@@ -20,14 +20,14 @@
 
 ### 用 Codex
 
-在仓库根目录开启会话，输入 [`$saki`](.agents/skills/saki/SKILL.md)。写清源文件、想看的效果和用途。无需先安装一整套第三方技能。
+在仓库根目录运行 `npx skills add . -a codex`，新开会话后输入 [`$saki`](skills/saki/SKILL.md)。写清源文件、想看的效果和用途。无需先安装一整套第三方技能。
 
 ```text
 $saki 我要做一段夜景角色特写。先查模型的轮廓和分层，再做柔光与强逆光两版。
 保持同机位，先交可编辑的 Blender 工程和静帧，列出进入 UE 还要做什么。
 ```
 
-需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](.agents/skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$verify-saki`](.agents/skills/verify-saki/SKILL.md)。[更多例子和可选技能](docs/skills.md)
+需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$verify-saki`](skills/verify-saki/SKILL.md)。[更多例子和可选技能](docs/skills.md)
 
 ### 直接操作
 
