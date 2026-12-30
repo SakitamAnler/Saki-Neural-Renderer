@@ -1,5 +1,5 @@
 ---
-name: verify-saki
+name: saki-verify
 description: 在 Saki Neural Renderer 仓库内验证制作单、Blender 样件、影片续拍、同帧对照、CPU 防闪、UE 预检与编辑器入口。用于检查目标工程具备哪些线索、区分静态声明和真实 NVIDIA 运行证据，以及复验报告。不会安装驱动或改变目标工程。
 ---
 

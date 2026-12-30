@@ -26,7 +26,7 @@ description: 在 Saki Neural Renderer 中从设定图、已有三维资产或镜
 | 毛发问题 | 先辨认网格束、发片或曲线。仅有承载面和源曲线时可用 `inspect --source 文件.blend --scalp 网格名 --guides 曲线名`。先定位静止、变形还是时间重建。见[分支案例](../../docs/cases/groom.md)。 |
 | 渲染和引擎接入 | 有活动相机的受信任 Blender 副本可用 `render --source 文件.blend --device cpu`。涉及 NVIDIA 时按 [saki-nvidia](../saki-nvidia/SKILL.md) 操作。UE 导入、交接、实际呈现分别留证。 |
 | 过场与短片 | 按[逐帧拍摄](../../docs/film.md)确认源场景和焦点。检查切点、最强运动和最后一帧，按镜头输出可打开的预览。已有同帧素材用[对照工具](../../docs/compare.md)找闪烁和拖尾。 |
-| 交付 | 参照[出图、实时与成片](../../docs/delivery.md)，重开输出和工程、检查目标规格。需要复验工具时读 [verify-saki](../verify-saki/SKILL.md)。 |
+| 交付 | 参照[出图、实时与成片](../../docs/delivery.md)，重开输出和工程、检查目标规格。需要复验工具时读 [saki-verify](../saki-verify/SKILL.md)。 |
 
 技能不依赖其它全局安装。需要用户另装的美术工具及可选技能，按[调用说明](../../docs/skills.md)核对。不要因为名字出现在教程就假设已经可调用。
 

@@ -27,7 +27,7 @@ $saki 我要做一段夜景角色特写。先查模型的轮廓和分层，再�
 保持同机位，先交可编辑的 Blender 工程和静帧，列出进入 UE 还要做什么。
 ```
 
-需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$verify-saki`](skills/verify-saki/SKILL.md)。[更多例子和可选技能](docs/skills.md)
+需要查清显卡实际跑了什么，使用 [`$saki-nvidia`](skills/saki-nvidia/SKILL.md)。复验工程和工具时使用 [`$saki-verify`](skills/saki-verify/SKILL.md)。[更多例子和可选技能](docs/skills.md)
 
 ### 直接操作
 

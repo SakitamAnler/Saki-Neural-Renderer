@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | [`$saki`](../skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
 | [`$saki-nvidia`](../skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
-| [`$verify-saki`](../skills/verify-saki/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
+| [`$saki-verify`](../skills/saki-verify/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
 
 ## 直接用中文说
 
@@ -26,7 +26,7 @@ $saki-nvidia 用当前 .blend 的活动镜头实测 OptiX。看小字、发丝�
 ```
 
 ```text
-$verify-saki 复验这次的制作单、同机位对照和 UE 交接。
+$saki-verify 复验这次的制作单、同机位对照和 UE 交接。
 写清哪些是静态检查、哪些实际运行过、哪些缺证据。
 ```
 
@@ -64,7 +64,7 @@ $saki-nvidia 这两段视频在发丝上有闪动。A 是原片，B 是录回的
 | [07:26](https://www.bilibili.com/video/BV1vfyczoE7U/?t=446) | `reframe` 找能改变设计的术语 | [术语表](../GLOSSARY.md)区分采集阶段、逐帧执行和实际呈现 |
 | [08:25](https://www.bilibili.com/video/BV1vfyczoE7U/?t=505) | `sharpen` 找更有解释力的验证 | 先拍两遍原生画面，用实际波动决定是否可以对比 |
 | [09:53](https://www.bilibili.com/video/BV1vfyczoE7U/?t=593) · [10:22](https://www.bilibili.com/video/BV1vfyczoE7U/?t=622) | `to-spec` 和 `to-tickets` | [规格](../.scratch/renderer/spec.md)加[独立可演示任务](../ROADMAP.md)，逐项写验收和依赖 |
-| [11:21](https://www.bilibili.com/video/BV1vfyczoE7U/?t=681) | `create-verification-skill` 驱动真实应用 | [功能地图](../skills/verify-saki/features/README.md)与[真实编辑器检查](../tools/Smoke-Editor.ps1) |
+| [11:21](https://www.bilibili.com/video/BV1vfyczoE7U/?t=681) | `create-verification-skill` 驱动真实应用 | [功能地图](../skills/saki-verify/features/README.md)与[真实编辑器检查](../tools/Smoke-Editor.ps1) |
 | [14:20](https://www.bilibili.com/video/BV1vfyczoE7U/?t=860) | 从公共入口验证行为 | [命令行测试](../tests/test_cli.py)检查误报、未知与失败输出 |
 | [15:35](https://www.bilibili.com/video/BV1vfyczoE7U/?t=935) | `handoff` 和 `bro` | [接班入口](handoff.md)只保留该读的文件和命令，面向美术说明看哪里 |
 | [17:29](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1049) · [17:53](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1073) | `correct` 和 `retro` 把反复出现的问题落实到工程 | 静态记录不含将能力提升为已执行的入口，保留失败样例 |
@@ -76,7 +76,7 @@ $saki-nvidia 这两段视频在发丝上有闪动。A 是原片，B 是录回的
 
 - `disable-model-invocation: true` 是在部分技能正文里看到的手动调用声明。另有技能在 `agents/openai.yaml` 中明确设置 `allow_implicit_invocation: false`。宿主的发现规则可能不同，使用 `$技能名` 点名最明确。
 - 本地 `grill-me` 和 `grilling` 同时存在。需要用户决定版本、预算或权限时再问，能从工程读出的事实由预检解决。
-- 本地 `tdd` 面向可快速复现的缺陷。`matt-tdd` 面向功能开发，先同操作者确认要测试的公开入口。普通验证可直接调用 `verify-saki`。
+- 本地 `tdd` 面向可快速复现的缺陷。`matt-tdd` 面向功能开发，先同操作者确认要测试的公开入口。普通验证可直接调用 `saki-verify`。
 - `setup-matt-pocock-skills` 的项目入口见 [AGENTS.md](../AGENTS.md)。当前选用仓库内 Markdown，`wayfinder` 管未决问题，`to-spec` 与 `to-tickets` 管规格和实现。请勿在 GitHub 再建立一套重复的状态。
 - `architect`、`arena` 与 `codebase-design` 适用于牵涉多个阶段的边界选择，首轮比较见[评议摘要](design-review.md)。`benchmark-checklist` 用于准备有统计依据的性能比较。
 
@@ -105,7 +105,7 @@ $matt-tdd 先和我确认原生复拍的测试入口，再从一次可重现的�
 ```
 
 ```text
-$verify-saki 复验实际入口，附本次报告路径、退出码和未测项目。不能用开关或截图替代渲染调用证据。
+$saki-verify 复验实际入口，附本次报告路径、退出码和未测项目。不能用开关或截图替代渲染调用证据。
 ```
 
 ```text
