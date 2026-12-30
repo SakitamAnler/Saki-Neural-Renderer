@@ -5,11 +5,11 @@
 <h1 align="center">
   <a href="docs/reply.md"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/layers-still.webp">
-    <img src="assets/saki/layers.webp" width="100%" alt="Saki Neural Renderer · 绯雪。从原始发片到分束毛发、皮肤和雪光，经过 UE 的 DLSS 超分画面，停在 Blender 暖光特写。">
+    <img src="assets/saki/layers.webp" width="100%" alt="NEURALRENDERER · 《回信》。从雪山片名到绯雪的发片、导向线和发丝，再看肤质、雪光、UE 的 DLSS 超分和 Blender 暖光特写。">
   </picture></a>
 </h1>
 
-**Saki Neural Renderer**　从三维建模到动画成片。用 Blender 制作角色与场景，在 Unreal Engine 里重演同一个镜头。
+[**NEURALRENDERER**](https://github.com/SakitamAnler/Saki-Neural-Renderer)　从三维建模到动画成片。用 Blender 制作角色与场景，在 Unreal Engine 里重演同一个镜头。
 
 ## 快速安装
 

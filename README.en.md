@@ -5,11 +5,11 @@
 <h1 align="center">
   <a href="docs/reply.md"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/saki/layers-still.webp">
-    <img src="assets/saki/layers.webp" width="100%" alt="Saki Neural Renderer · Feixue. Mesh hair, Groom, skin and snowlight, a DLSS SR shot in Unreal and a warm close-up in Blender Cycles.">
+    <img src="assets/saki/layers.webp" width="100%" alt="NEURALRENDERER · The Reply. The original hair mesh, guides and strands, followed by skin, snowlight, a DLSS SR capture in Unreal and a close-up in Blender Cycles.">
   </picture></a>
 </h1>
 
-**Saki Neural Renderer** brings a shot from modeling in Blender to real-time playback in Unreal Engine. Follow the six shots of *The Reply*, or try the camera and hair examples with no character files.
+[**NEURALRENDERER**](https://github.com/SakitamAnler/Saki-Neural-Renderer) brings a shot from modeling in Blender to real-time playback in Unreal Engine. Follow the six shots of *The Reply*, or try the camera and hair examples with no character files.
 
 ## Quick start
 
