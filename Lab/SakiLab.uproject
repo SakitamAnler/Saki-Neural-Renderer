@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Rendering",
+  "Description": "Isolated Saki renderer diagnostics. No model or vendor SDK required.",
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "SakiProbe", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "AndroidFileServer", "Enabled": false }
+  ]
+}

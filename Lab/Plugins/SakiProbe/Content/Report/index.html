@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Saki Neural Renderer · 项目路线</title>
+<style>
+:root{--ink:#132333;--muted:#526677;--line:#d8dfe2;--paper:#f5f6f4;--cool:#00695e;--accent:#a8ebd9;--navy:#122739;--warm:#854414;--mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;padding:0;text-align:left}button:focus-visible,summary:focus-visible{outline:3px solid #189a89;outline-offset:3px}button:disabled{cursor:default;opacity:.45}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,44px);line-height:1.25;letter-spacing:-.03em}h2{font-size:24px;line-height:1.4;letter-spacing:-.02em}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{width:min(1190px,91vw);margin:auto}
+.bar,.brand,.tabs,.spread,.inline{display:flex;align-items:center}.bar,.spread{justify-content:space-between;gap:12px}
+.brand{gap:12px}.brand strong{letter-spacing:-.03em;font-size:18px}.brand span{color:var(--muted);font-weight:400}
+.tabs{gap:32px}.tabs button{height:68px;border-bottom:3px solid transparent;color:var(--muted);font-size:14px}.tabs button[aria-pressed=true]{border-color:var(--cool);color:var(--cool);font-weight:650}
+main{padding:28px 0 32px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:var(--navy);color:#fbfdfd;padding:32px 36px}
+.hero>svg{position:absolute;height:100%;width:440px;top:0;right:0;z-index:-1}.hero p{color:#cbdbdf;max-width:70%;margin-top:12px}.eyebrow{font:12px/1.5 var(--mono);letter-spacing:.14em;color:var(--cool);text-transform:uppercase}
+.hero .eyebrow{color:var(--accent);margin-bottom:10px}.surface{border:1px solid var(--line);border-radius:16px;background:white;margin-top:20px}
+.machine{padding:16px 8px;display:grid;grid-template-columns:1.1fr 1.6fr 1fr 1fr}.machine section{padding:0 24px}.machine section+section{border-left:1px solid var(--line)}
+small,.dim{color:var(--muted)}small{font-size:13px}.machine strong{display:block;font-size:17px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.workbench{display:grid;grid-template-columns:306px 1fr;min-height:426px}aside{padding:24px 16px;border-right:1px solid var(--line)}aside h3{font-size:13px;letter-spacing:.05em;color:var(--muted);margin:0 10px 10px}
+#picker{display:grid;gap:3px}.route{display:flex;align-items:center;gap:9px;line-height:1.35;padding:11px 10px;border-radius:8px;font-size:14px}
+.route:hover{background:#f2f7f5}.route[aria-pressed=true]{font-weight:650;background:#def2ec;color:#005d52}.num{font:12px var(--mono);color:var(--muted)}
+.route[aria-pressed=true] .num{color:var(--cool)}.route:after{content:'›';font-size:19px;line-height:1;margin-left:auto;opacity:.42}.route[aria-pressed=true]:after{opacity:1}
+article{padding:30px 36px;min-width:0}article .spread{align-items:flex-start;flex-wrap:wrap}article h2{margin-top:5px}
+.mark{border-radius:6px;font-size:13px;line-height:1.6;display:inline-block;padding:4px 11px;color:var(--warm);background:#fff0de}
+[data-class=plan]{background:#edf2f5;color:#3b5367}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.step{padding:12px 8px 12px 14px;border-radius:9px;background:#f2f4f5;position:relative}
+.step strong{display:block;font-size:15px;margin-top:4px;line-height:1.4}.step:first-child{background:#e9f3f0}.step:first-child strong{color:#0d6256}
+.notice{padding:15px 18px;background:#f4f8f7;border-left:3px solid #2d8573;line-height:1.7}.notice b{color:#046459;font-size:14px}
+.notice p{margin-top:3px}.rule{display:grid;grid-template-columns:94px 1fr;gap:9px;margin-top:17px;font-size:14px}.rule dt{color:var(--muted)}.rule dd{margin:0}
+details{padding:16px 24px}summary{font-size:14px;font-weight:600;cursor:pointer}#facts{padding-top:10px;font-size:14px}#facts ul{margin:8px 0;padding-left:22px}
+.path-head{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap;margin:32px 0 12px}
+.flow{counter-reset:item;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line);gap:1px}
+.flow section{background:#fff;padding:24px;position:relative}
+.flow section:first-child{background:#e7f4ef}.flow section:before{counter-increment:item;content:counter(item,decimal-leading-zero);display:block;font:14px var(--mono);color:var(--cool);margin-bottom:20px}
+.flow section small{position:absolute;top:20px;right:24px;color:var(--muted)}.flow h3{font-size:19px}.flow p{color:var(--muted);margin:9px 0 16px}.flow b{font-size:13px;color:var(--cool);font-weight:600}
+#path .note{font-size:14px;color:var(--muted);margin:16px 0}footer{margin-top:20px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+[hidden]{display:none!important}
+.hero>svg{mask-image:linear-gradient(to right,transparent,#000 31%)}
+.step[data-caution=true]{background:#fff4e7}.step[data-caution=true] strong{color:var(--warm)}
+@media(max-width:940px){.workbench{grid-template-columns:245px 1fr}.machine section{padding:0 15px}.machine strong{font-size:15px}article{padding:24px 20px}.hero>svg{right:-90px;opacity:.6}.flow{grid-template-columns:1fr 1fr}.step{padding:10px 8px}.brand strong{font-size:16px}}
+@media(max-width:740px){.wrap{width:92vw}.bar{flex-wrap:wrap;padding-top:15px;gap:6px}.tabs{width:100%;gap:25px}.tabs button{height:40px}.hero{padding:22px}.hero>svg{opacity:.16}.hero p{max-width:100%;font-size:14px}main{padding:16px 0}.machine{grid-template-columns:1fr 1fr;row-gap:14px;padding:16px 3px}.machine section:nth-child(3){border:0}.workbench{display:block}aside{border:0;border-bottom:1px solid var(--line);padding:16px}aside h3{margin-left:0}#picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.route{padding:9px 7px;background:#f5f7f7;font-size:13px;overflow-wrap:anywhere}.route:after,.num{display:none}.steps{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.path-head{gap:6px}.rule{grid-template-columns:70px 1fr}.surface{margin-top:14px}.brand strong{font-size:16px}.spread{gap:6px}article{padding:20px}.flow section{padding:22px}.flow section:before{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand">
+<svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#112a3a" rx="10"/><path fill="#a8ebd9" d="M29 8 14 8 8 18 21 18 17 22 8 22 8 25 20 25 30 15 16 15 18 12 29 12Z"/><path fill="white" d="M12 28H22L30 20V26L24 32H12Z"/></svg>
+<strong>Saki <span>Neural Renderer</span></strong></div>
+<nav class="tabs" aria-label="查看内容"><button id="show-path" aria-pressed="true" aria-controls="path">项目路线</button><button id="show-probe" aria-pressed="false" aria-controls="probe" disabled>本机预检</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<svg viewBox="0 0 440 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><linearGradient id="strand" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#244758" stop-opacity="0"/><stop offset=".55" stop-color="#9cebd4"/><stop offset="1" stop-color="#72b1d5" stop-opacity=".62"/></linearGradient></defs>
+<g id="curves" fill="none" stroke="url(#strand)" stroke-width="1.15"></g></svg>
+<div class="eyebrow" id="kicker">Saki Lab &nbsp; / &nbsp; Project map</div>
+<h1 id="headline">让发丝经得起转头和近看</h1>
+<p id="intro">先复拍同一帧，确认头发自己会动多少，再判断画质差异来自哪里。</p>
+</section>
+<div id="path">
+<div class="path-head"><h2>第一条验证路线</h2><span class="dim">每一步都留下一份可复查的结果。</span></div>
+<div class="flow">
+<section><small>可运行</small><h3>核对宿主</h3><p>从工程读取 UE 构建、设备和插件声明。把能确认的事实与待验证能力分开。</p><b>交付 · 本机预检报告</b></section>
+<section><small>下一步</small><h3>原生画面复拍</h3><p>固定正面和耳后镜头，重放同一段转头。先测两次原生画面的偏差。</p><b>交付 · 两次原生采集与误差记录</b></section>
+<section><small>复拍后可并行</small><h3>检查材质分区</h3><p>逐区检查银发、瞳孔、皮肤和金属。半透明发丝下的眼白也要保留。</p><b>交付 · 分区遮罩与原生对照</b></section>
+<section><small>依赖兼容构建</small><h3>验证 DLAA 与超分</h3><p>在相同机位分别验证原生尺寸抗锯齿和低分辨率重建。保留失败时的回退记录。</p><b>交付 · 分辨率记录与执行证据</b></section>
+<section><small>依赖光追路径</small><h3>验证光线重建</h3><p>用耳后碎发和花饰反光检查重建质量，跟踪移动时的噪点、拖影和遮挡。</p><b>交付 · 信号清单与时序对照</b></section>
+<section><small>依赖独立呈现</small><h3>验证插帧与延迟</h3><p>在独立窗口或打包程序中分开统计渲染帧、生成帧与实际呈现。另测可观测延迟。</p><b>交付 · 帧间隔与延迟记录</b></section>
+</div>
+<p class="note">Magpie 单列为外部视觉参考。DLSS 5 神经渲染单独核实 SDK 权限，与上面的验证路线分开。</p>
+</div>
+<div id="probe" hidden>
+<div class="surface machine">
+<section><small>引擎构建</small><strong id="engine"></strong><small id="cl"></small></section>
+<section><small>设备清单</small><strong id="gpu"></strong><small id="driver"></small></section>
+<section><small>工程声明</small><strong id="rhi"></strong><small id="rt"></small></section>
+<section><small>验收目标</small><strong id="target"></strong><small>运行状态未采集</small></section>
+</div>
+<div class="surface workbench">
+<aside><h3>选择验证项</h3><nav aria-label="验证项" id="picker"></nav></aside>
+<article aria-live="polite">
+<div class="spread"><div><div class="eyebrow" id="group"></div><h2 id="effect"></h2></div><span class="mark" id="state"></span></div>
+<div class="steps" id="steps"></div>
+<div class="notice"><b>下一步</b><p id="action"></p></div>
+<dl class="rule"><dt>对照方法</dt><dd id="protocol"></dd><dt>重点观察</dt><dd id="focus"></dd><dt>文件线索</dt><dd id="found"></dd></dl>
+</article>
+</div>
+<details class="surface"><summary>查看扫描范围、插件与工程声明</summary><div id="facts"></div></details>
+</div>
+<footer class="spread"><span id="stamp">离线规划页 · 运行 Saki.ps1 report 可载入本机数据</span><span>Saki Probe &nbsp; / &nbsp; 0.1</span></footer>
+<noscript>预检交互需要 JavaScript。纯文本数据见旁边的 preflight.json。</noscript>
+</main>
+<script id="inventory" type="application/json">null</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const put = (id, value) => { el(id).textContent = value }
+const item = (node, type, value) => {
+  const child = document.createElement(type)
+  child.textContent = value
+  node.append(child)
+  return child
+}
+for(let i=0; i<42; i++){
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path')
+  const offset = i / 41
+  const y = 100 + 34 * Math.sin(offset * Math.PI)
+  path.setAttribute('d','M-8 '+(196-3.8*i)+' C125 '+(290-4*i)+' 174 '+(-38+i*2)+' 270 '+y+' S365 '+(142-5*i)+' 484 '+(-56+4.1*i))
+  path.setAttribute('opacity',String(.26+.48*Math.sin(Math.PI*offset)))
+  el('curves').append(path)
+}
+const report = JSON.parse(el('inventory').textContent)
+const copy = {
+  found:'找到线索', not_seen:'未找到', partial:'范围不全', not_applicable:'不适用',
+  unknown:'待核实', not_measured:'未测', no_candidate:'未确认插件', access_unverified:'权限待核实',
+  requires_presentation:'需要独立呈现', check_runtime:'需要运行验证', declared_disabled:'工程声明关闭',
+  planned:'计划中', reference:'外部参考', check_host:'请核对宿主'
+}
+function mode(active){
+  for(const name of ['path','probe']){
+    el(name).hidden = name!==active
+    el('show-'+name).setAttribute('aria-pressed',String(name===active))
+  }
+  const live = active==='probe'
+  put('kicker',live?'Saki Probe   /   Offline inspection':'Saki Lab   /   Project map')
+  put('headline',live?'本机渲染预检':'让发丝经得起转头和近看')
+  put('intro',live?'只读取设备与工程声明。支持、执行和呈现需要分别在引擎中验证。':'先复拍同一帧，确认头发自己会动多少，再判断画质差异来自哪里。')
+  document.title = 'Saki Neural Renderer · '+(live?'本机预检':'项目路线')
+}
+function choose(route){
+  for(const btn of el('picker').children) btn.setAttribute('aria-pressed',String(btn.dataset.key===route.key))
+  const planned = ['planned','reference'].includes(route.decision)
+  put('group',route.key==='external'?'External reference':planned?'Unreal Engine':'NVIDIA  /  '+route.key.toUpperCase())
+  put('effect',route.name)
+  put('state',copy[route.decision])
+  el('state').dataset.class = planned?'plan':'gate'
+  put('action',route.next)
+  put('protocol',route.protocol)
+  put('focus',route.focus)
+  put('found',route.descriptors.join(' · ') || (planned?'无需查询 NVIDIA 描述文件':'扫描范围内没有对应的插件线索'))
+  el('steps').replaceChildren()
+  for(const [key,title] of [['discovery','描述文件'],['support','功能支持'],['execution','逐帧执行'],['presentation','实际呈现']]){
+    const step = item(el('steps'),'div','')
+    step.className = 'step'
+    if(key==='discovery' && ['not_seen','partial'].includes(route[key])) step.dataset.caution='true'
+    item(step,'small',title)
+    item(step,'strong',copy[route[key]])
+  }
+}
+if(report){
+  const m = report.inventory
+  const gpu = m.gpus[0]
+  put('engine','UE '+m.engine.version)
+  put('cl','CL '+(m.engine.changelist||'未知'))
+  put('gpu',gpu?gpu.name.replace('NVIDIA GeForce ','')+(m.gpus.length>1?' 等 '+m.gpus.length+' 张':''):'未读取')
+  put('driver',gpu?'驱动 '+gpu.driver+' · '+gpu.memoryMiB+' MiB':m.gpuQueried?'设备清单未知':'已跳过设备查询')
+  put('rhi',(m.settings.graphicsRhi||'未知').toUpperCase())
+  put('rt','光追配置 '+({'1':'开启','true':'开启','0':'关闭','false':'关闭'}[m.settings.rayTracing]||'未知'))
+  put('target',report.targetName)
+  put('stamp','预检记录 · '+new Date(report.timeUtc).toLocaleString('zh-CN')+'  /  本地文件')
+  report.routes.forEach((route,n)=>{
+    const btn = item(el('picker'),'button','')
+    btn.className='route'
+    btn.dataset.key = route.key
+    item(btn,'span',String(n+1).padStart(2,'0')).className='num'
+    item(btn,'span',route.name)
+    btn.addEventListener('click',()=>choose(route))
+  })
+  const facts=el('facts')
+  item(facts,'p','仅扫描 Engine/Plugins 和工程 Plugins 下的已知名称，仅读取 .uproject 与 DefaultEngine.ini 中的部分声明。驱动清单不代表实际渲染设备。')
+  const list = item(facts,'ul','')
+  for(const d of m.descriptors){
+    const state = m.declarations[d.name]
+    item(list,'li',[d.name, d.version||'版本未知',d.origin==='engine'?'引擎':'工程',state===true?'声明启用':state===false?'声明关闭':'未显式指定'].join(' · '))
+  }
+  for(const warning of report.warnings) item(facts,'p',warning)
+  el('show-probe').disabled = false
+  el('show-probe').onclick = ()=>mode('probe')
+  el('show-path').onclick = ()=>mode('path')
+  choose(report.routes.find(r=>r.key===report.focus))
+  mode('probe')
+}
+</script>
+</body>
+</html>
