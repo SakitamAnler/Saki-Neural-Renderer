@@ -1,12 +1,12 @@
 """Run production commands on a disposable checkout. No DCC or graphics hardware required."""
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from tools.production import CATALOG, stages
 from tools.studio import check_log
@@ -21,13 +21,13 @@ class ProductionTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "本地 制作"
         self.root.mkdir()
-        for name in ("tools", "Pipeline", "Lab/Plugins/SakiProbe/Content/Python"):
+        for name in ("tools", "Pipeline", "skills/saki/scripts", "Lab/Plugins/SakiProbe/Content/Python"):
             shutil.copytree(ROOT / name, self.root / name, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copyfile(ROOT / "saki.py", self.root / "saki.py")
 
     def call(self, *args, code=0):
         result = subprocess.run([sys.executable, "-B", "saki.py", *map(str, args)], cwd=self.root,
-                                capture_output=True, encoding="utf-8", timeout=16)
+                                capture_output=True, encoding="utf-8", timeout=16, check=False)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         return result.stdout

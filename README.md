@@ -16,16 +16,19 @@
 装好 Git 和 [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start)，在项目目录打开终端，运行下面的命令。
 
 ~~~sh
-npx skills add SakitamAnler/Saki-Neural-Renderer -a codex
+npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill "*" -y
 ~~~
 
-在同一项目新开 Codex 会话，附上素材，输入技能名和你的要求。想从头做到成片，直接用 `$saki`。
+在同一项目新开 Codex 会话，附上素材，输入技能名和你的要求。想先看演示，输入 `$test-movie-gen 用自带风铃试拍`。想检查[整套安装](docs/skills.md#希望直接检查整套安装)，可以这样说。
+
+> $saki 用装好的六个技能试拍一遍。把相机和三束刘海分别拍成短片，展开时给我看真实导向，最后打开审片页。
 
 - [**`$saki`**](#saki)　制作角色、道具与场景，安排材质、绑定、布光和拍摄。
 - [**`$saki-groom`**](#saki-groom)　把发片做成分组毛发，修刘海穿插和耳后露底。
 - [**`$saki-performance`**](#saki-performance)　让视线、表情和镜头一起讲故事，测试 MetaHuman Animator。
 - [**`$saki-nvidia`**](#saki-nvidia)　实测路径追踪、超分和帧生成，核对每项效果的开关。
-- [**`$saki-verify`**](#saki-verify)　同机位复拍，逐帧查找闪烁、穿插和导入差异。
+- [**`$saki-verify`**](#saki-verify)　从交付文件和原件复核发束、表演、运行证据与成片。
+- [**`$test-movie-gen`**](#test-movie-gen)　做首页这样的分层短片，导出无声主片、动图和逐帧审片页。
 
 <details>
 <summary>只安装一个技能</summary>
@@ -41,13 +44,12 @@ npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill saki-groom
 <details>
 <summary>第一次使用要准备什么</summary>
 
-安装技能后，建模和渲染仍使用本机软件。想运行完整的制作工具，先下载仓库。有 Python 3.11+ 即可试跑下列命令。
+六个技能都有[独立入口和依赖说明](docs/skills.md)。建模和渲染使用本机软件。想运行完整的制作工具，先下载仓库。有 Python 3.11+ 即可试跑下列命令。
 
 ~~~sh
 git clone https://github.com/SakitamAnler/Saki-Neural-Renderer.git
 cd Saki-Neural-Renderer
-python -B saki.py groom --case
-python -B saki.py evidence --demo
+python -B tools/try_skills.py --out Artifacts/first
 python -B saki.py check
 ~~~
 
@@ -111,7 +113,7 @@ $saki-performance 让她先听见铃响，再抬眼找声音的方向。
 ~~~
 
 <p align="center">
-  <a href="docs/reply.md">六镜头拆解</a> · <a href="docs/reply.md#第-226-帧">同帧对照</a> · <a href="skills/saki-performance/">技能说明</a>
+  <a href="docs/reply.md">六镜头拆解</a> · <a href="docs/reply.md#第-226-帧">同帧对照</a> · <a href="skills/saki-performance/references/curves.md">绑定表情</a> · <a href="skills/saki-performance/">源码</a>
 </p>
 
 ## Saki NVIDIA
@@ -149,7 +151,28 @@ $saki-verify 我有原片和优化版。先把相同镜头对齐，
 ~~~
 
 <p align="center">
-  <a href="docs/verification.md">复验手册</a> · <a href="docs/compare.md">同帧对照</a> · <a href="docs/temporal.md">防闪测试</a> · <a href="skills/saki-verify/">源码</a>
+  <a href="skills/saki-verify/features/artifacts.md">复验手册</a> · <a href="docs/verification.md">实测记录</a> · <a href="docs/compare.md">同帧对照</a> · <a href="docs/temporal.md">防闪测试</a> · <a href="skills/saki-verify/">源码</a>
+</p>
+
+## Test Movie Gen
+
+<p align="center">
+  <a href="skills/test-movie-gen/references/production.md"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/test-movie-gen/windbell-still.webp">
+    <img src="assets/test-movie-gen/windbell.webp" width="740" alt="风铃从白模、穗丝、金色纹样到雪光与景深，三层展开后合回同一个机位。">
+  </picture></a>
+</p>
+
+用一枚风铃试做首页的分层短片。先看形体，再拆开穗丝，最后让灯光和焦点接上来。可以换成自己的 Blender 工程或两组逐帧图。
+
+~~~text
+$test-movie-gen 用自带的风铃做一支无声演示片，片名用 WINDBELL。
+分层时慢一点，让我看清结构。合回原位后再亮灯。
+交一份能逐帧看的主片和一张能在首页循环的动图。
+~~~
+
+<p align="center">
+  <a href="skills/test-movie-gen/references/production.md">制作教程</a> · <a href="skills/test-movie-gen/examples/reply.json">首页时间表</a> · <a href="docs/shot-language.md">怎么描述镜头</a> · <a href="skills/test-movie-gen/">源码</a>
 </p>
 
 ---

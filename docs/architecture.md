@@ -7,12 +7,11 @@
 ```text
 Pipeline/
   workflow.json                   阶段、产物、返工条件与选项
-  blender/                        样件、检查、六视图、静态 FBX、Cycles
   post/temporal.cpp               可选 C++17 双向运动估计与差值滤波
-  review.html · views.html        本地对照和白模检查
 tools/
   production.py                   路线展开、文件摘要和本地复核记录
-  studio.py                       Blender 进程、源文件保护和日志核实
+  studio.py                       转到独立 saki 技能的兼容入口
+  try_skills.py                   在新工作目录试跑六个已安装的技能
   film.py                         逐帧回执、断点续拍和视频复核
   compare.py · stabilize.py        时间轴、画面测量和双路视频管线
   sdk.py                          只读压缩包目录与头文件
@@ -34,7 +33,13 @@ saki.py                          命令行入口
 Saki.ps1                         Windows Python 定位
 tools/                           编辑器、网页验收和本地任务读取
 tests/                           公开接口与仓库完整性检查
-skills/                  制作、NVIDIA、复验三个项目技能
+skills/
+  saki/scripts/                   场景检查、Blender 拍摄、六视图和审片页
+  saki-groom/                     发束生成、局部返修、Alembic 与导入检查
+  saki-performance/               曲线映射、UE 样例、Blender 形态键
+  saki-nvidia/                    单局呈现计数与逐帧截图绑定
+  test-movie-gen/                 实拍拆解、时序、动效和静音编码
+  saki-verify/                    独立读取交付物和外部参照
 .scratch/                        受版本管理的规格、任务和决策问题
 ```
 

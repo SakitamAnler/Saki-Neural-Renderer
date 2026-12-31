@@ -3,6 +3,8 @@
 All geometry is in millimetres until serialization. UE Alembic uses centimetres.
 """
 
+import hashlib
+
 import numpy as np
 from mesh_flow import distance, reparam, trace, unit
 from retouch import brush, propagate
@@ -270,6 +272,11 @@ def zone(spec, base, number):
         widths[k::copies] = w
         dyes[k::copies] = dye
     guides = fixed[idx].astype("f4")
+    # Digests refer to the generated geometry before any local edit.
+    basis=hashlib.sha256()
+    for arr in (points,guides):
+        basis.update(np.ascontiguousarray(arr,dtype="<f4"))
+    record["baseline_sha256"]=basis.hexdigest()
     if "retouch" in spec:
         delta, limits = brush(spec["retouch"], len(p), length)
         points, guides, record["retouch"] = propagate(

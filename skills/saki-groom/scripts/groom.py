@@ -35,12 +35,12 @@ def counts(zones):
     return totals
 
 
-def build(recipe, base, work):
+def build(recipe, base, work, plate_dir=None):
     # Resolve only the sibling implementation in an installed skill.
     sys.path.insert(0, str(HERE))
     try:
         import numpy as np
-        from fibres import zone
+        from fibres import sample_mesh, zone
     except ImportError as exc:
         raise ValueError(
             "制作发束需要 NumPy、SciPy。请在选定的 Python 环境安装 requirements.txt"
@@ -73,6 +73,17 @@ def build(recipe, base, work):
                 raise ValueError("为每组选择一种发束输入")
             if any(r["name"] == spec["name"] for r in records):
                 raise ValueError("请使用不同的分区名称")
+            if plate_dir is not None:
+                if "example_lock" in spec:
+                    p, faces, _, _ = sample_mesh(spec["example_lock"])
+                elif "mesh" in spec:
+                    with np.load(base / spec["mesh"], allow_pickle=False) as raw:
+                        p, faces = raw["p_mm"], raw["f"]
+                else:
+                    raise ValueError(
+                        "母线没有对应的原发片。移除 --stage 以保留原始曲线，不推测网格。"
+                    )
+                np.savez(plate_dir / f"{number}.npz", p_cm=p * 0.1, faces=faces)
             record, blocks = zone(spec, base, number)
             records.append(record)
             for guide, (points, width, uv, color) in enumerate(blocks):
@@ -166,6 +177,40 @@ def verify_import(editor, work, n):
         }
 
 
+def file_sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def stage_copy(blender, work, cards, report):
+    out = work / "Study.blend"
+    actual = run(
+        [
+            str(blender),
+            "-b",
+            "--factory-startup",
+            "--disable-autoexec",
+            str(work / "Groom.blend"),
+            "--python-exit-code",
+            "1",
+            "-P",
+            str(HERE / "stage.py"),
+            "--",
+            str(cards),
+            str(out),
+        ],
+        work,
+    )
+    if "SAKI_STUDY_OK" not in actual or not out.is_file():
+        raise ValueError("未通过发片、导向与渲染发丝的三层摄影检查")
+    return {
+        "sha256": file_sha(out),
+        "from_payload": report["payload_sha256"],
+        "collections": ["Cards", "Guides", "Strands"],
+        "frames": [1, 120],
+    }
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="从发束网格或母线制作分组 Groom。")
     src = p.add_mutually_exclusive_group(required=True)
@@ -175,15 +220,30 @@ def main(argv=None):
     src.add_argument("--demo", action="store_true", help="练习三束刘海")
     src.add_argument("--source", type=Path, help="分区 JSON，路径相对清单目录")
     p.add_argument("--out", type=Path, help="新目录，拒绝覆盖")
+    p.add_argument(
+        "--compare", type=Path, help="同源返修前的输出目录，检查锁根与实际位移"
+    )
     p.add_argument("--writer", type=Path, help="自行编译的 saki-abc 可执行文件")
     p.add_argument("--blender", type=Path, help="Blender 可执行文件的完整路径")
     p.add_argument(
         "--ue-cmd", type=Path, help="可选。用 UnrealEditor-Cmd 在临时空白工程回查 Groom"
     )
+    p.add_argument(
+        "--stage",
+        action="store_true",
+        help="从发片和曲线另建可拍摄的 Study.blend，需要 --blender",
+    )
     p.add_argument("--engine", help=argparse.SUPPRESS)
     args = p.parse_args(argv)
     if args.case:
-        if args.out or args.writer or args.blender or args.ue_cmd:
+        if (
+            args.out
+            or args.writer
+            or args.blender
+            or args.ue_cmd
+            or args.compare
+            or args.stage
+        ):
             p.error("--case 仅读取已公布的分组计数")
         info = json.loads((EXAMPLES / "feixue.json").read_text(encoding="utf-8"))
         print(json.dumps(counts(info["zones"]), indent=2))
@@ -192,15 +252,28 @@ def main(argv=None):
         p.error("制作发束时指定 --out 新目录")
     source = EXAMPLES / "fringe.json" if args.demo else args.source.resolve()
     recipe = json.loads(source.read_text(encoding="utf-8-sig"))
+    if args.stage and not args.blender:
+        p.error("--stage 需要 --blender 指定可执行文件")
     if args.ue_cmd and not args.writer:
         p.error("--ue-cmd 需要 --writer 生成 Alembic")
     for tool in (args.writer, args.blender, args.ue_cmd):
         if tool and not tool.is_file():
             p.error(f"找不到指定的程序 {tool}")
+    if args.compare and not (args.compare / "inspection.json").is_file():
+        p.error("--compare 指向含 inspection.json 的旧版目录")
     work = args.out.resolve()
     work.mkdir(parents=True, exist_ok=False)
+    with tempfile.TemporaryDirectory(prefix="saki-strips-") as tmp:
+        cards = Path(tmp) if args.stage else None
+        return process(args, source, recipe, work, cards)
+
+
+def process(args, source, recipe, work, cards):
     try:
-        report = build(recipe, source.parent, work)
+        report = build(recipe, source.parent, work, cards)
+        from runpy import run_path
+
+        run_path(str(HERE / "strand_review.py"))["prepare"](work, report, args.compare)
     except (IndexError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError(f"输入字段不完整或类型错误 {exc}") from exc
     if args.writer:
@@ -231,6 +304,11 @@ def main(argv=None):
         if "SAKI_CURVES_OK" not in actual or not (work / "Groom.blend").stat().st_size:
             raise ValueError("Blender 没有返回重开检查结果")
         report["blender_reopened"] = True
+        report["blend_sha256"] = file_sha(work / "Groom.blend")
+        if cards:
+            if all("example_lock" in zone for zone in recipe["zones"]):
+                (cards / "closeup").touch()
+            report["study"] = stage_copy(args.blender.resolve(), work, cards, report)
     (work / "inspection.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -249,7 +327,10 @@ def main(argv=None):
         )
         print("SAKI_GROOM_PASS", report["ue_import"])
     print(json.dumps(report["totals"], indent=2))
+    print(work / "index.html")
     print(work / "inspection.json")
+    if cards:
+        print(work / "Study.blend")
     return 0
 
 

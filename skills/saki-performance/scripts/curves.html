@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>表演曲线 · NeuralRenderer</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10151e;color:#eef3f8;font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:1024px;padding:4vh clamp(14px,4vw,46px);font-variant-numeric:tabular-nums}
+h1{font:400 clamp(24px,5vw,39px)/1.2 Georgia,serif;margin:0 0 10px}h1 span{font:500 15px system-ui;color:#b3c5da;margin-left:12px}
+p{margin:6px 0;color:#aebed3}section{margin:24px 0 18px}header,footer,nav,aside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}footer{border-top:1px solid #405166;padding:14px 0;gap:18px}
+a{color:#f2d3a6}output{color:#f2d3a6}
+article{display:grid;grid-template-columns:116px 1fr 64px;gap:12px;align-items:center;border-top:1px solid #313d50;padding:7px 0}
+small{color:#a4b8d2;display:block;font-size:11px}
+canvas{width:100%;height:45px;min-width:0;touch-action:pan-y;cursor:crosshair}
+strong{font:500 15px ui-monospace,monospace;text-align:right}em{font:12px system-ui;color:#ffa68c}
+button,select{padding:10px 16px;border:1px solid #52647e;color:inherit;font:inherit;background:#192332;border-radius:7px;cursor:pointer}
+button:first-child{background:#f6d4a5;color:#121c2e}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #ffe0ba;outline-offset:2px}
+input{width:100%;margin:16px 0 4px;accent-color:#f6d4a5}
+@media(max-width:520px){article{grid-template-columns:76px 1fr 52px;gap:4px}strong{font-size:13px}button,select{padding:8px 10px}nav{gap:6px}body{font-size:14px}h1 span{display:block;margin:5px 0}}
+</style>
+<header><h1>Performance <span>表演曲线</span></h1><output id="status"></output></header>
+<p id="take"></p><p id="note"></p>
+<section id="tracks" aria-label="七条曲线，点按可定位"></section>
+<nav aria-label="播放"><button id="play">播放</button><button id="prev">上帧</button><button id="next">下帧</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select></nav>
+<input type="range" min="1" value="1" id="seek" aria-label="当前采样帧">
+<p>每行独立显示取值范围。眼睑值增加表示闭合。用左右方向键逐帧检查，空格播放或暂停。</p>
+<p>曲线只显示重映射后的控制量。仍需在角色上确认左右、行程和穿插。</p>
+<footer><a href="controls.csv">控制量 CSV</a><a href="report.json">检查记录</a><a href="performance.bin" download>运行时数据</a></footer>
+<script>
+"use strict"
+const [meta,data]=__SAKI_CURVES__
+const $=id=>document.getElementById(id)
+const names=["近眼闭合","远眼闭合","横向视线","纵向视线","眉部","嘴唇分开","嘴角"]
+const colors=["#f9c88a","#f9c88a","#97ceff","#97ceff","#bba8ef","#9bdcc5","#9bdcc5"]
+const n=data.length
+$("seek").max=n
+$("take").textContent=({"authored-demo":"手工练习","engine-sample-mono":"UE 单目样例","engine-sample-audio":"UE 音频样例","user":"外部曲线"})[meta.source]+"　·　"+meta.source_channels+" → 7　·　"+meta.fps+" fps　·　"+meta.duration_seconds.toFixed(2)+" 秒"
+$("note").textContent="近眼为角色"+(meta.near_eye_actor_side==="R"?"右":"左")+"眼　·　水平视线"+(meta.flip_x?"已反向":"保持原向")
+let now=0,playing=false,origin=0,tick=0
+const rows=meta.targets.map((target,j)=>{
+ const row=document.createElement("article"),title=document.createElement("div"),eng=document.createElement("small")
+ const c=document.createElement("canvas"),value=document.createElement("strong"),base=document.createElement("canvas")
+ title.textContent=names[j]
+ eng.textContent=target
+ title.append(eng)
+ if(meta.clipped_frames[target]){
+  const note=document.createElement("em")
+  note.textContent=meta.clipped_frames[target]+" 帧限幅"
+  title.append(note)
+ }
+ c.setAttribute("aria-label",names[j]+" 变化曲线")
+ c.onclick=e=>jump(Math.round((n-1)*e.offsetX/c.clientWidth))
+ row.append(title,c,value)
+ $("tracks").append(row)
+ return {c,value,base,target}
+})
+function layout(){
+ rows.forEach(({c,base,target},j)=>{
+  const w=c.width=base.width=Math.max(2,Math.round(c.clientWidth*devicePixelRatio))
+  const h=c.height=base.height=Math.max(2,Math.round(c.clientHeight*devicePixelRatio))
+  const ctx=base.getContext("2d")
+  const [bottom,top]=meta.range[target],lo=Math.min(0,bottom),span=Math.max(.01,Math.max(0,top)-lo)
+  const y=v=>h*(.90-.8*(v-lo)/span)
+  ctx.fillStyle="#405068"
+  ctx.fillRect(0,y(0),w,1)
+  ctx.strokeStyle=colors[j]
+  ctx.lineWidth=1.7*devicePixelRatio
+  ctx.beginPath()
+  data.forEach((v,i)=>ctx.lineTo(w*i/Math.max(1,n-1),y(v[j])))
+  if(n===1)ctx.lineTo(w,y(data[0][j]))
+  ctx.stroke()
+ })
+ show(now)
+}
+function show(frame){
+ now=Math.max(0,Math.min(n-1,frame))
+ $("seek").value=now+1
+ $("status").textContent=(now+1)+" / "+n+"　"+(now/meta.fps).toFixed(3)+" s"
+ rows.forEach(({c,base,value},j)=>{
+  value.textContent=data[now][j].toFixed(3)
+  const ctx=c.getContext("2d")
+  ctx.clearRect(0,0,c.width,c.height)
+  ctx.drawImage(base,0,0)
+  ctx.fillStyle="#fff"
+  ctx.fillRect((c.width-devicePixelRatio)*now/Math.max(1,n-1),0,devicePixelRatio,c.height)
+ })
+}
+function halt(){playing=false;cancelAnimationFrame(tick);$("play").textContent="播放"}
+function jump(frame){halt();show(frame)}
+function start(){
+ if(playing)return halt()
+ if(now===n-1)show(0)
+ playing=true
+ $("play").textContent="暂停"
+ origin=performance.now()-now*1000/(meta.fps*Number($("speed").value))
+ function update(t){
+  const step=Math.floor((t-origin)*meta.fps*Number($("speed").value)/1000)
+  if(step!==now)show(step)
+  if(step>=n-1)return halt()
+  tick=requestAnimationFrame(update)
+ }
+ tick=requestAnimationFrame(update)
+}
+$("seek").oninput=e=>jump(Number(e.target.value)-1)
+$("play").onclick=start
+$("prev").onclick=()=>jump(now-1)
+$("next").onclick=()=>jump(now+1)
+$("speed").onchange=()=>{if(playing){halt();start()}}
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,select,textarea")||(e.key===" "&&e.target.closest("button,a"))||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key===" ")start()
+ else if(e.key==="ArrowRight")jump(now+1)
+ else if(e.key==="ArrowLeft")jump(now-1)
+ else return
+ e.preventDefault()
+})
+window.addEventListener("resize",layout)
+layout()
+</script>
+</html>

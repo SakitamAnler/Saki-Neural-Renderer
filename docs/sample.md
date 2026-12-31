@@ -1,6 +1,6 @@
 # R/01 · 拍一张能复查的产品照
 
-这台虚构相机从 [Blender 建模脚本](../Pipeline/blender/rangefinder.py)重新构建。机身、玻璃、滚花、刻度、按键、漆面和影棚都可以打开检查。测试不需要用户角色、外部贴图或模型下载。
+这台虚构相机从 [Blender 建模脚本](../skills/saki/scripts/blender/rangefinder.py)重新构建。机身、玻璃、滚花、刻度、按键、漆面和影棚都可以打开检查。测试不需要用户角色、外部贴图或模型下载。
 
 ![R/01，青绿色漆面、金属镜筒和镀膜玻璃](media/camera.png)
 

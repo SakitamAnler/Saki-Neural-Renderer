@@ -68,7 +68,7 @@ def run():
     s.cycles.time_limit = 0
     s.cycles.seed = 7
     result = {
-        "schema": "saki.shot/1", "blender": bpy.app.version_string,
+        "schema": "saki.shot/1", "mode": sample, "blender": bpy.app.version_string,
         "deviceRequest": backend, "resolution": [w, h], "scene": s.name,
         "camera": s.camera.name, "frame": s.frame_current, "viewLayer": layer.name,
         "engine": s.render.engine, "maxBounces": s.cycles.max_bounces,

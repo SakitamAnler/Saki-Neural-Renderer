@@ -26,6 +26,20 @@ python -B scripts/groom.py --source examples/fringe-retouch.json --out work/afte
 - `tip_clearance` 只在定位到内侧发尖穿面后单独使用。明确选中母线和位移，在末 `pin_tip` 个点渐入。保留至少三个过渡点，其他发尖与所有发根保持固定。示例数据不适用于别的角色。
 - 自有生成器可以调用 [propagate](../scripts/retouch.py)，提供同采样数的渲染线、导向线、两份真实母线索引和逐点偏移。参数单位都是毫米。对照未选区、宽度、颜色、UV 和其他分区，另存后重建依赖这一版导向的缓存。
 
+## 把练习拍成一条片子
+
+从安装目录运行以下示例，当前目录应能看到 `saki-groom` 和 `test-movie-gen`。将 Blender 路径和 `work` 改为自己的路径。相同的命令也适用于自己的网格配方。
+
+~~~sh
+python -B saki-groom/scripts/groom.py --demo --blender "D:/Blender/blender.exe" --stage --out work/tuft
+python -B test-movie-gen/scripts/reveal.py --source work/tuft/Study.blend --hair-pair Cards Strands --guide-collection Guides --title SILK --width 1024 --samples 20 --stack-samples 12 --blender "D:/Blender/blender.exe" --out work/silk
+python -B saki-verify/scripts/verify.py --source work/silk --against work/tuft/Study.blend --decode
+~~~
+
+打开 `work/silk/index.html` 看展开、归位与内层发尖。120 帧的运镜中插入 116 帧三层展示。发片从用于采样的网格重建并换成蓝灰色检查材质。中间板使用同一批导向曲线，为了在小画面能看清，每组单独着色并放大显示半径。第三层保留发丝的位置、直径和逐点颜色。对照 `inspection.json` 里的物理数量和原始 `Groom.blend`。
+
+试拍场景沿 Z 轴向上，从负 Y 方向拍摄。自带样例的尾镜靠近发尖。外部网格保持整体取景，先在 Blender 检查主轴和分布，必要时另存一份调整摄影机。该场景不带原角色的脸、动作、贴图、骨骼或求解器。需要这些内容时在角色工程副本里绑定和复拍。不要把试拍的蓝色原发片当成用户原有材质。
+
 ## 在角色动画上查穿插
 
 用有活动动画、经过授权的 Blender 工程副本。例中的物体名、曲线范围、材质槽和帧号换成自己文件的值。选取 Hair Curves 对象和会随表情变形的 Mesh 对象。在该技能目录执行。
@@ -39,3 +53,20 @@ python -B scripts/groom.py --source examples/fringe-retouch.json --out work/afte
 [check_contact.py](../scripts/check_contact.py) 逐帧读取求值后的曲线与三角面，换算到同一世界空间。用线段中点到表面的距离减去半段长、两端最大半径，得到保守的距离下界。靠近表面的线段再直接测穿面并细分。报告中的 `crossings` 是明确检出的中心线穿面帧。`review` 还包括余量不足、半径贴面和无法排除的段。存在复核项会先写报告再返回非零退出码。按 `first_crossing` 或 `closest` 的曲线号、段号回查。
 
 这是整数帧上采样折线与指定表面的检查。整根位于封闭网格内部、样条段间弯曲、快门子帧、UE 插值及模拟需要另外核查。对照原速视频，先看穿插最明显的帧及两侧，再看侧逆光和原尺寸近眼。单次导入成功不能代替动态验证。
+
+## 在自己的机器上重做一次局部返修
+
+从技能目录运行。可以复用已有 Python，缺少依赖时在隔离环境安装 `python -m pip install -r scripts/requirements.txt`。
+
+~~~sh
+python -B scripts/groom.py --demo --out work/base
+python -B scripts/groom.py --source examples/fringe-retouch.json --compare work/base --out work/local
+~~~
+
+打开 `work/local/index.html`，切到 Fringe_Left，按“定位最大改动”。沿侧面查看旧线与新线的相对位置，再看俯视图。切回另两组，确认它们不受影响。网页为了响应速度只绘制抽样，并保留位移最大的曲线。精确数值来自 `groom.payload`。
+
+这份练习有 960 根渲染发丝、48 条导向，左侧局部修改了 60 根发丝和 3 条导向，峰值约 0.444 mm。中、右两组没有移动，根部最大偏移为 0。数字只对应当前练习，不能当作真实人物的返修目标。
+
+- 不能比较时，先从相同母线、种子、顺序、采样和密度重出基线。检查 `baseline_sha256`。不同版本不能强行按距离配对，尤其在交叉发束处。
+- 旧发束仅用作参照。修改后在 `inspection.json` 找 `compared_with` 与各组 `comparison`。`index` 从零起算，`peak_mm` 是整条曲线的最大改动，不代表发根位移。
+- 如果已安装 `$saki-verify`，传 `--source work/local --against work/base` 用另一条读取路径重新核对两个二进制。然后在实际镜头中测内侧发尖与眨眼。锁根不等于发尖一定安全，导入成功也不代表实时碰撞已经验证。

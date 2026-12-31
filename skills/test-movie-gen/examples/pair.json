@@ -1,0 +1,37 @@
+{
+  "schema": "saki.reveal/1",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "opening": "PORTRAIT",
+  "caption_layout": "corner",
+  "poster": 64,
+  "motion": {
+    "response": 0.4
+  },
+  "passes": [
+    {
+      "id": "before",
+      "label": "原始形体",
+      "caption": "FORM",
+      "frames": [
+        1,
+        42
+      ],
+      "images": "before/F{frame:04d}.png"
+    },
+    {
+      "id": "after",
+      "label": "完成镜头",
+      "caption": "FINISH",
+      "frames": [
+        31,
+        72
+      ],
+      "images": "after/F{frame:04d}.png",
+      "transition": "match"
+    }
+  ]
+}

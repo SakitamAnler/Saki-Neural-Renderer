@@ -1,4 +1,4 @@
 interface:
   display_name: "saki-nvidia"
-  short_description: "验证 Blender 的 OptiX 渲染与 UE 中各项 DLSS 功能的接入条件"
-  default_prompt: "用 $saki-nvidia 选择当前宿主能验证的 NVIDIA 渲染路径，保留原生基线与实际证据。"
+  short_description: "核实 Blender 的 OptiX 降噪、UE 超分和帧生成，让实拍帧对上运行证据"
+  default_prompt: "用 $saki-nvidia 在同一镜头比较原生与增强版，分别说明超分、帧生成和神经渲染有哪些证据。"

@@ -16,14 +16,19 @@
 Install Git and [Node.js 22.20+](https://github.com/vercel-labs/skills#quick-start). Run the following command in your project and open a new Codex session there.
 
 ~~~sh
-npx skills add SakitamAnler/Saki-Neural-Renderer -a codex
+npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill "*" -y
 ~~~
+
+Try all six skills in an [empty project](docs/skills.md#希望直接检查整套安装). Ask Codex to run the workshop and open the local review page.
+
+> $saki Make both practice films. Use the new camera for one and the actual guide curves from the fringe study for the other. Open the review page.
 
 - [**`$saki`**](#saki)　Plan, model, light and shoot a scene.
 - [**`$saki-groom`**](#saki-groom)　Build hair from meshes and check the silhouette in motion.
 - [**`$saki-performance`**](#saki-performance)　Direct gaze, facial animation and camera cuts.
 - [**`$saki-nvidia`**](#saki-nvidia)　Test rendering and presentation on the target hardware.
-- [**`$saki-verify`**](#saki-verify)　Compare matching frames and verify delivery.
+- [**`$saki-verify`**](#saki-verify)　Cross-check deliveries against source files.
+- [**`$test-movie-gen`**](#test-movie-gen)　Make a silent breakdown, loop and frame-by-frame review page.
 
 <details>
 <summary>Install one skill or run the tools locally</summary>
@@ -32,13 +37,12 @@ npx skills add SakitamAnler/Saki-Neural-Renderer -a codex
 npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill saki-groom
 ~~~
 
-For the full toolset, use Python 3.11 or later in a checkout. The tutorials are in Chinese. Character files, hair caches and vendor runtimes stay local.
+Each skill has a [standalone entry point](docs/skills.md). For the full toolset, use Python 3.11 or later in a checkout. The tutorials are in Chinese. Character files, hair caches and vendor runtimes stay local.
 
 ~~~sh
 git clone https://github.com/SakitamAnler/Saki-Neural-Renderer.git
 cd Saki-Neural-Renderer
-python -B saki.py groom --case
-python -B saki.py evidence --demo
+python -B tools/try_skills.py --out Artifacts/first
 python -B saki.py check
 ~~~
 
@@ -84,7 +88,7 @@ $saki-performance Have her hear the bell, look up, then recognize the signal.
 Let me watch the reaction without sound.
 ~~~
 
-[Shot breakdown](docs/reply.md) · [Skill](skills/saki-performance/)
+[Shot breakdown](docs/reply.md) · [Shape key transfer](skills/saki-performance/references/curves.md) · [Skill](skills/saki-performance/)
 
 ## Saki NVIDIA
 
@@ -116,7 +120,26 @@ $saki-verify Align the two takes, identify the first frame that flickers,
 and show matching frames side by side.
 ~~~
 
-[Verification](docs/verification.md) · [Compare](docs/compare.md) · [Temporal test](docs/temporal.md) · [Skill](skills/saki-verify/)
+[Verification](skills/saki-verify/features/artifacts.md) · [Results](docs/verification.md) · [Compare](docs/compare.md) · [Temporal test](docs/temporal.md) · [Skill](skills/saki-verify/)
+
+## Test Movie Gen
+
+<p align="center">
+  <a href="skills/test-movie-gen/references/production.md"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/test-movie-gen/windbell-still.webp">
+    <img src="assets/test-movie-gen/windbell.webp" width="740" alt="Windbell breakdown from clay and silk to gilding, snowlight and a focus pull.">
+  </picture></a>
+</p>
+
+Start with a windbell built entirely in Blender. Reuse the motion and timing with your own scene or matching image sequences.
+
+~~~text
+$test-movie-gen Make a silent WINDBELL film with the included scene.
+Hold the layers apart long enough to read them, then settle back into the shot.
+Deliver a looping preview and a master with frame controls.
+~~~
+
+[Production guide](skills/test-movie-gen/references/production.md) · [Opening film recipe](skills/test-movie-gen/examples/reply.json) · [Skill](skills/test-movie-gen/)
 
 ---
 

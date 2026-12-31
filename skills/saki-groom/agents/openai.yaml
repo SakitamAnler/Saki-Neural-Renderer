@@ -1,4 +1,4 @@
 interface:
   display_name: "saki-groom"
-  short_description: "把发片转成分组毛发，检查发际线、穿插和 Blender 到 UE 的导入差异"
-  default_prompt: "用 $saki-groom 检查原发片的根尖走向，制作可复核的发束，给我看同机位的原模和毛发效果。"
+  short_description: "从发片和母线制作分组毛发，旋转对照局部位移，检查发根、发尖与 UE 导入"
+  default_prompt: "用 $saki-groom 只修我指出的那束头发，沿内侧检查到发尖，给我看原机位、转头和锁根结果。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "test-movie-gen"
+  short_description: "用 Blender 场景或逐帧素材制作分层展示短片、无声动图与离线审片页"
+  default_prompt: "用 $test-movie-gen 做一支无声分层演示片。沿用原相机，给我看毛发切换、最后两镜和循环接缝，注明真正跑过的效果。"

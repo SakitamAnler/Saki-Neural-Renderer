@@ -1,0 +1,24 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Samples",
+  "Description": "Temporary Saki performance test",
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    },
+    {
+      "Name": "ImgMedia",
+      "Enabled": true
+    },
+    {
+      "Name": "MetaHuman",
+      "Enabled": true
+    }
+  ]
+}

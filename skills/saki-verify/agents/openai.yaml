@@ -1,4 +1,4 @@
 interface:
   display_name: "saki-verify"
-  short_description: "复核 Saki 的三维制作、镜头、视频、UE 交接和设备证据"
-  default_prompt: "用 $saki-verify 检查当前工程能验证哪些画质功能，并给出证据和下一步。"
+  short_description: "从交付文件独立复验模型、毛发、表情、设备记录和影片，定位需要回看的帧"
+  default_prompt: "用 $saki-verify 核对本轮输出和原件，影片请完整解码。先指出会影响交付的问题，再列出未测项。"

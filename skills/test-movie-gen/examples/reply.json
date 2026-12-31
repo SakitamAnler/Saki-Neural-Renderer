@@ -1,0 +1,145 @@
+{
+  "schema": "saki.reveal/1",
+  "size": [
+    2560,
+    1080
+  ],
+  "fps": 24,
+  "opening": "NEURALRENDERER",
+  "poster": 245,
+  "passes": [
+    {
+      "id": "01-cards",
+      "label": "原始发片",
+      "caption": "MESH",
+      "frames": [
+        34,
+        81
+      ],
+      "images": "01-cards/F{frame:03d}.png",
+      "side": "left",
+      "matte": "01-cards/foreground/F{frame:03d}.png",
+      "studio_backdrop": true
+    },
+    {
+      "id": "02-groom",
+      "label": "发丝分束",
+      "caption": "GROOM",
+      "frames": [
+        60,
+        119
+      ],
+      "images": "02-groom/F{frame:03d}.png",
+      "transition": "match",
+      "side": "left",
+      "matte": "02-groom/foreground/F{frame:03d}.png",
+      "studio_backdrop": true
+    },
+    {
+      "id": "03-portrait",
+      "label": "眼神与肤质",
+      "caption": "SKIN",
+      "frames": [
+        103,
+        167
+      ],
+      "images": "03-portrait/F{frame:03d}.png",
+      "transition": "match",
+      "side": "right",
+      "matte": "03-portrait/foreground/F{frame:03d}.png",
+      "studio_backdrop": true
+    },
+    {
+      "id": "04-light",
+      "label": "雪光与景深",
+      "caption": "LIGHT",
+      "frames": [
+        150,
+        207
+      ],
+      "images": "04-light/F{frame:03d}.png",
+      "transition": "match",
+      "side": "right",
+      "matte": "04-light/foreground/F{frame:03d}.png"
+    },
+    {
+      "id": "05-ue",
+      "label": "引擎实拍",
+      "caption": "UNREAL",
+      "frames": [
+        196,
+        238
+      ],
+      "images": "05-ue/F{frame:03d}.png",
+      "transition": "match",
+      "sr_report": "session-bound.json",
+      "side": "right"
+    },
+    {
+      "id": "06-cycles",
+      "label": "暖光特写",
+      "caption": "CYCLES",
+      "frames": [
+        222,
+        283
+      ],
+      "images": "06-cycles/F{frame:03d}.png",
+      "transition": "match",
+      "side": "right",
+      "matte": "06-cycles/foreground/F{frame:03d}.png"
+    }
+  ],
+  "spread": {
+    "frame": 68,
+    "frames": 116,
+    "registration": [
+      0.575789183,
+      0.71004,
+      1.78
+    ],
+    "plates": [
+      {
+        "image": "parts/mesh.png",
+        "title": "MESH",
+        "view": 0.875
+      },
+      {
+        "image": "parts/guides.png",
+        "title": "GUIDES",
+        "view": 0.875
+      },
+      {
+        "image": "parts/strands.png",
+        "title": "STRANDS",
+        "view": 0.875
+      }
+    ],
+    "motion": {
+      "response": 0.4,
+      "turn_damping": 0.88,
+      "arc": 6
+    }
+  },
+  "intro": {
+    "images": "00-valley/F{frame:03d}.png",
+    "matte": "00-valley/foreground/F{frame:03d}.png",
+    "frames": [
+      344,
+      391
+    ],
+    "projection": "plane.json",
+    "stretch": 0.664,
+    "height": 0.7,
+    "tracking": 118,
+    "exposure": 0.83,
+    "loop": {
+      "first": 321,
+      "overlap": 14,
+      "title": 10
+    },
+    "join": 14
+  },
+  "motion": {
+    "response": 0.4
+  }
+}

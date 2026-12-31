@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发束复核 · NeuralRenderer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;background:#0d131d;color:#edf3ff;font:15px/1.6 system-ui,sans-serif;padding:3vh clamp(12px,4vw,42px)}
+header,nav,aside,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1{margin:0;font:400 32px Georgia,serif}h1 span{font:15px system-ui;color:#b7c6da;margin-left:12px}
+main{display:flex;gap:10px;margin:18px 0}figure{margin:0;flex:1;min-width:0;border:1px solid #344252;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#25354b,#111a26)}
+canvas{display:block;width:100%;height:clamp(280px,45vw,525px);touch-action:pan-y;cursor:ew-resize}
+figcaption{padding:8px 16px;background:#192432;color:#e3ecfa}
+button,select{font:inherit;color:inherit;background:#162231;border:1px solid #3d4f64;border-radius:7px;padding:7px 13px}
+button{cursor:pointer}button[aria-pressed=true]{background:#f4d3a9;color:#152032}
+input{accent-color:#edc190;vertical-align:middle;max-width:100%}
+label{white-space:nowrap}aside{justify-content:space-between}
+aside div{display:flex;gap:15px;flex-wrap:wrap}#zone{max-width:100%}
+p{color:#b1c0d5;margin:8px 0}footer{padding-top:15px;margin-top:14px;border-top:1px solid #324259}
+a,#measure{color:#f3d6ac}#measure{font-variant-numeric:tabular-nums}
+@media(max-width:640px){main{flex-direction:column}canvas{height:270px}body{font-size:14px}h1{font-size:27px}button,select{padding:8px 12px}aside div{gap:10px}nav{margin-top:6px}}
+</style>
+<header><h1>Strands <span>发束复核</span></h1>
+<nav><button aria-pressed="true">正面</button><button aria-pressed="false">侧面</button><button aria-pressed="false">俯视</button><button id="focus" aria-pressed="false">定位最大改动</button></nav></header>
+<p id="counts"></p>
+<main></main>
+<aside>
+<select id="zone" aria-label="分区"><option value="-1">全部分区</option></select>
+<div>
+<label><input type="checkbox" id="hair" checked> 发丝</label>
+<label><input type="checkbox" id="guide" checked> 导向线</label>
+<label><input type="checkbox" id="roots"> 根部</label>
+<label id="changed"><input type="checkbox" id="highlight" checked> 返修区</label>
+</div>
+<label>绕轴 <input type="range" min="-180" max="180" value="0" id="yaw"></label>
+</aside>
+<p id="measure"></p>
+<p>按源坐标投影，正面沿 +Y 看，Z 朝上。两侧共用取景，拖动画面可旋转。画面抽样显示，计数和位移使用全量数据。</p>
+<p id="scope"></p>
+<footer><a href="inspection.json">分组与检查记录</a></footer>
+<script>
+"use strict"
+const zones=__STRANDS__
+const compare=!!zones[0].sets[0].before
+const $=s=>document.getElementById(s)
+const keys=compare?["before","after"]:["after"]
+const counts=field=>zones.reduce((sum,z)=>sum+z[field],0)
+$("counts").textContent=zones.length+" 区　·　"+counts("n").toLocaleString()+" 根发丝　·　"+counts("g").toLocaleString()+" 条导向线"
+$("changed").hidden=!compare
+$("scope").textContent=zones.every(z=>z.tested)?"已检查静态代理体。转头、眨眼和真实皮肤变形需要在宿主中验证。":"部分区域没有代理碰撞体，接触情况未测。"
+zones.forEach((zone,i)=>$("zone").add(new Option(zone.name,i)))
+let topView=false,detail=null
+$("focus").hidden=!compare
+$("focus").onclick=()=>{
+ if(detail){detail=null;paint();return}
+ const i=Number($("zone").value)
+ let best=0
+ zones.forEach((zone,id)=>{
+  if(i!==-1&&i!==id)return
+  zone.sets.forEach(set=>set.after.forEach((curve,line)=>curve.forEach((p,sample)=>{
+   const old=set.before[line][sample]
+   const [x,y,z]=p.map((x,j)=>x-old[j])
+   const distance=Math.hypot(x,y,z)
+   if(distance>best){
+    detail={center:p.map((x,j)=>(x+old[j])*.5),distance,angle:Math.round(-180*Math.atan2(y,x)/Math.PI)}
+    best=distance
+   }
+  })))
+ })
+ if(detail){
+  $("guide").checked=true
+  $("hair").checked=true
+  $("highlight").checked=true
+  setAngle(detail.angle,false)
+ }
+}
+const views=keys.map((key,i)=>{
+ const fg=document.createElement("figure"),c=document.createElement("canvas"),label=document.createElement("figcaption")
+ label.textContent=compare?["返修前","返修后"][i]:"当前发束"
+ fg.append(label,c)
+ document.querySelector("main").append(fg)
+ let start,old
+ c.onpointerdown=e=>{start=e.clientX;old=Number($("yaw").value);c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){setAngle(Math.round(old+180*(e.clientX-start)/c.clientWidth),topView)}}
+ return {key,c}
+})
+function setAngle(angle,top){
+ $("yaw").value=angle
+ topView=top
+ paint()
+}
+const tabs=[...document.querySelectorAll("nav button:not(#focus)")]
+tabs.forEach((b,i)=>b.onclick=()=>{detail=null;setAngle(i===1?90:0,i===2)})
+function paint(){
+ const deg=Number($("yaw").value)
+ $("focus").setAttribute("aria-pressed",String(Boolean(detail)))
+ $("focus").textContent=detail?"返回全貌":"定位最大改动"
+ tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===(topView?2:deg===90?1:deg===0?0:-1))))
+ const a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a)
+ const project=([x,y,z])=>[x*cs-y*sn,topView?x*sn+y*cs:z]
+ const chosen=Number($("zone").value)
+ const visible=zones.filter((z,i)=>i===chosen||chosen===-1)
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity
+ const lines=[]
+ visible.forEach((z,i)=>{
+  for(const j of [0,1]){
+   const set=z.sets[j]
+   set.after.forEach((p,idx)=>{
+    const changed=compare&&$("highlight").checked&&p.some((pt,k)=>pt.some((v,h)=>v!==set.before[idx][k][h]))
+    const line={j,i,changed}
+    keys.forEach(key=>line[key]=set[key][idx].map(pt=>{
+     const [x,y]=project(pt)
+     minX=Math.min(x,minX);maxX=Math.max(x,maxX);minY=Math.min(y,minY);maxY=Math.max(y,maxY)
+     return [x,y]
+    }))
+    lines.push(line)
+   })
+  }
+ })
+ lines.sort((a,b)=>a.j-b.j||Number(a.changed)-Number(b.changed))
+ $("focus").disabled=compare&&!visible.some(z=>z.info.strands.changed||z.info.guides.changed)
+ if(detail){
+  const [x,y]=project(detail.center),r=Math.max(2.2,detail.distance*5)
+  minX=x-r;maxX=x+r;minY=y-r;maxY=y+r
+ }
+ const show=[$("hair").checked,$("guide").checked]
+ const d=window.devicePixelRatio||1
+ views.forEach(({key,c})=>{
+  const w=c.width=Math.round(c.clientWidth*d),h=c.height=Math.round(c.clientHeight*d)
+  const k=.86*Math.min(w/Math.max(.001,maxX-minX),h/Math.max(.001,maxY-minY))
+  const ctx=c.getContext("2d")
+  ctx.save()
+  ctx.translate(w/2,h/2)
+  ctx.scale(k,-k)
+  ctx.translate(-.5*(minX+maxX),-.5*(minY+maxY))
+  lines.forEach(line=>{
+   const {j,i,changed}=line
+   if(!show[j])return
+   if(detail&&changed&&key==="after"){
+    ctx.strokeStyle="#c7d9fc99"
+    ctx.lineWidth=d/k
+    ctx.setLineDash([3*d/k,4*d/k])
+    ctx.beginPath()
+    line.before.forEach(([x,y])=>ctx.lineTo(x,y))
+    ctx.stroke()
+    ctx.setLineDash([])
+   }
+   ctx.lineWidth=(j?1.2:.72)*d/k
+   ctx.strokeStyle=changed?(j?"#ffbc72":"#ffa870b0"):j?["#70ddff","#8aead2","#afafff","#ffe599"][i%4]:"#d9e2f94d"
+   ctx.beginPath()
+   line[key].forEach(([x,y])=>ctx.lineTo(x,y))
+   ctx.stroke()
+   if($("roots").checked){
+    ctx.fillStyle="#ffd495"
+    ctx.beginPath()
+    ctx.arc(...line[key][0],1.7*d/k,0,Math.PI*2)
+    ctx.fill()
+   }
+  })
+  if(detail){
+   ctx.restore()
+   ctx.setTransform(1,0,0,1,0,0)
+   ctx.fillStyle="#101822cc"
+   ctx.fillRect(8*d,h-38*d,Math.max(92*d,20*d+k),31*d)
+   ctx.fillStyle="#f7e0c6"
+   ctx.font=(12*d)+"px system-ui"
+   ctx.fillText("1 mm",16*d,h-20*d)
+   ctx.fillRect(16*d,h-15*d,k,d)
+  }
+ })
+ const checks=visible.map(z=>z.info)
+ if(compare){
+  const count=k=>checks.reduce((s,row)=>s+row[k].changed,0)
+  const delta=Math.max(...checks.flatMap(row=>[row.strands.peak_mm,row.guides.peak_mm]))
+  $("measure").textContent="发生位移　"+count("strands")+" 根发丝　·　"+count("guides")+" 条导向　·　最大位移 "+delta.toFixed(3)+" mm"+(detail?"　·　虚线为原位置":"")
+ }
+ else $("measure").textContent="蓝绿线表示导向线，银色线表示渲染发丝。可按分区检查覆盖。"
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>{if(el.id==="zone")detail=null;paint()}))
+window.addEventListener("resize",paint)
+paint()
+</script>
+</html>

@@ -1,4 +1,4 @@
 interface:
   display_name: "saki"
-  short_description: "从三维资产的设计建模、材质与动作检查，到 UE 实时和离线成片交付"
-  default_prompt: "用 $saki 从现有素材开始，根据用途建立制作单，检查模型、交接和渲染结果。"
+  short_description: "从三维资产的造型、材质和遮挡检查到 Blender 试拍与 UE 镜头交接"
+  default_prompt: "用 $saki 看我给的文件，先找最影响镜头的差异，再交一版能打开的同机位对照。"

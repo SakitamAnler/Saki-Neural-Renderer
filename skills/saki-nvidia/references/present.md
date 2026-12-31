@@ -64,3 +64,17 @@ python -B scripts/evidence.py --log session.log --out results/run-01.json --requ
 采样器按游戏线程读取 API。旧格式只保留每窗末次焦点和设置，新格式还在切换时清空当前窗口。两者都没有记录每次扫描输出的时间。动态分辨率、多视图、多交换链或来源不明的日志需要另行核对。中位频率来自各窗口，不能当成端到端延迟。
 
 查清特定画质链路时还要看 GPU 事件、资源和同帧对照。参考 [NVIDIA 帧生成接入指南](https://github.com/NVIDIA-RTX/Streamline/blob/main/docs/ProgrammingGuideDLSS_G.md)与 [UE 插件入口](https://developer.nvidia.com/rtx/dlss)。
+
+## 让片中的超分署名能追到原图
+
+如果目标是把 UE 的表现剪到分层演示里，在同一局单一超分尺寸稳定后保留原始日志、起止帧和未修改的 PNG。截图必须带 UE 的 UTC 时间戳和原始文件名。第一张之前要有有效测量，最后一张之后再留一个连续窗口。期间没有截图的计数窗口也必须连续。即使输入输出尺寸相同，中途重建超分资源也要拆成两段重新采集。从技能目录执行。
+
+~~~sh
+python -B scripts/evidence.py --log session.log --captures frames --frames 196 238 --out session-bound.json
+~~~
+
+示例范围包括 196 和 238，共 43 张。记录行应含 `Tracing Screenshot "F196" taken with size: 2560 x 1080`，文件则为 `F196.png`。文件名若有补零，保持日志中的形式。检查 NGX 输入输出矩形、SR 运行标记、呈现 Tick 连续性、原始尺寸、帧序与时间。允许写入时间比 UTC 记录早 2 秒或晚 4 秒，用于文件系统精度与写盘延迟。不要为通过检查修改文件时间。
+
+未带采样器、跨会话、切换了超分尺寸、缺帧、文件被重新导出或写入时间丢失时保留普通统计，补采单局证据。不要把 `--require-pair` 加到单测 SR 的任务上。只有同时要验证帧生成时才要求联合观察。
+
+生成的 `capture.frames` 按源帧号登记原图 SHA-256。交给 `$test-movie-gen` 时把 `sr_report` 指向此 JSON，保持原图和源编号。若有 `$saki-verify` 可用 `--source session-bound.json --against frames` 逐张重读。此链路只把用户提供的运行记录和输入图片对应起来，不能单凭一个 JSON 证明厂商签名、最终屏幕扫描、神经渲染或审美质量。

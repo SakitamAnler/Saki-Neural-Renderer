@@ -26,7 +26,7 @@ python -B saki.py film --demo --blender $bl --start 47 --end 50 --width 448 --sa
 python -B saki.py film --demo --blender $bl --width 1152 --samples 64 --device cpu --ffmpeg $ff
 ```
 
-`--demo` 创建一份独立的 `focus.blend`。默认 1 至 96 帧、24 fps。可在 Blender 里编辑[相机的几何与材质](../Pipeline/blender/rangefinder.py)和[运镜、焦点与灯光](../Pipeline/blender/focus.py)。页面顶部的动图为缩小的浏览版本。原始 PNG 序列适合检查细节，无声 MP4 用于看节奏。不同机器、版本和后端会有数值差异。
+`--demo` 创建一份独立的 `focus.blend`。默认 1 至 96 帧、24 fps。可在 Blender 里编辑[相机的几何与材质](../skills/saki/scripts/blender/rangefinder.py)和[运镜、焦点与灯光](../skills/saki/scripts/blender/focus.py)。页面顶部的动图为缩小的浏览版本。原始 PNG 序列适合检查细节，无声 MP4 用于看节奏。不同机器、版本和后端会有数值差异。
 
 ## 拍自己的镜头
 

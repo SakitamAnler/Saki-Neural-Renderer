@@ -1,14 +1,86 @@
-# 用技能制作一镜
+# 用六个技能制作一镜
 
-在仓库根目录运行 `npx skills add . -a codex`，新开会话后输入 `$saki`。也可以直接指定 [`skills`](../skills) 下的 `SKILL.md`。命令行工具在完整仓库中运行。
+[空项目试跑](#在一台新电脑上试跑) · [把工程交给下一步](#把工程交给下一步) · [怎么描述画面](shot-language.md) · [分层样片](../skills/test-movie-gen/references/production.md)
 
-| 技能 | 适合什么时机 | 交给它什么 |
+在要使用它们的项目目录打开终端。安装需要 Git、Node.js 和网络。以下命令在当前项目安装全部六项。只想装单项，把 `'*'` 换成相应英文名。用 Windows 命令提示符时用双引号包住星号。
+
+~~~sh
+npx skills add SakitamAnler/Saki-Neural-Renderer -a codex --skill '*' -y
+~~~
+
+新开同一项目的 Codex 会话，输入 `$` 查看菜单。已下载整个仓库时，在仓库根目录用 `npx skills add . -a codex --skill '*' -y`。也可以直接指向一个 `SKILL.md`。每个技能包都包含自己的入口。只装技能时不用在项目根目录找 `saki.py`。
+
+| 想做什么 | 直接说 | 先看哪份结果 |
 | --- | --- | --- |
-| [`$saki`](../skills/saki/SKILL.md) | 从设定起稿，或接手一半的工程 | 素材位置、交付目标、喜欢的画面和不能动的地方 |
-| [`$saki-groom`](../skills/saki-groom/SKILL.md) | 从发片生成发丝，检查刘海和耳后的遮挡 | 发片、根尖方向、需要检查的帧和目标软件 |
-| [`$saki-performance`](../skills/saki-performance/SKILL.md) | 设计视线与镜头，验证面部表演 | 表演目标、角色能驱动的部位、目标镜头 |
-| [`$saki-nvidia`](../skills/saki-nvidia/SKILL.md) | 路径追踪、降噪对照或 UE 原生接入 | 使用哪个宿主，想解决什么问题，允许使用的安装与工程 |
-| [`$saki-verify`](../skills/saki-verify/SKILL.md) | 复验别人交付的结果和工具 | 本轮工作目录、需要复核的记录和目标环境 |
+| [`$saki`](../skills/saki/SKILL.md) | 这个模型侧面不对，先把前发移开 | 六机位的完整与遮挡层，原始与降噪图 |
+| [`$saki-groom`](../skills/saki-groom/SKILL.md) | 只修左侧内层凹陷，发根和外轮廓保持原样 | 旋转发束看位移最大处，检查未选组和锁点 |
+| [`$saki-performance`](../skills/saki-performance/SKILL.md) | 让她先看到信号，再露出认出来的神情 | 眼神、眨眼、唇部曲线和绑定副本 |
+| [`$saki-nvidia`](../skills/saki-nvidia/SKILL.md) | 这段是否真的开了超分，帧生成也开了吗 | 一次会话、有效窗口、批准标注的原图范围 |
+| [`$test-movie-gen`](../skills/test-movie-gen/SKILL.md) | 拆成三层看清结构，最后回到暖光近景 | 无声主片、动图、无字静帧和离线审片页 |
+| [`$saki-verify`](../skills/saki-verify/SKILL.md) | 从原件独立复验，不要只看结果截图 | 哪些文件和数据对得上，哪些仍需看画面 |
+
+## 在一台新电脑上试跑
+
+### 只安装技能
+
+从安装位置定位对应技能。下面的 `scripts/` 均相对于该技能自己的文件夹。可以把脚本路径写成绝对路径，让输出留在工作区的新目录。Python 3.11+。有可用的本地 Python 就先复用，新增依赖放到独立虚拟环境。
+
+| 在哪个文件夹 | 第一条命令 | 前置条件 |
+| --- | --- | --- |
+| `saki` | `python -B scripts/studio.py sample --width 640 --out work/camera` | 本机 Blender，已测 5.3.1。CPU 即可 |
+| `saki-groom` | `python -B scripts/groom.py --demo --out work/fringe` | [NumPy、SciPy](../skills/saki-groom/scripts/requirements.txt)。只核对计数用 `--case` 即可 |
+| `saki-performance` | `python -B scripts/performance.py --demo --out work/gaze` | 仅标准库，实际求解才需 UE，绑定形态键另用 Blender |
+| `saki-nvidia` | `python -B scripts/evidence.py --demo` | 仅标准库，示例是合成计数，实测另采本机数据 |
+| `test-movie-gen` | `python -B scripts/reveal.py --demo --plan-only` | 看时序只用标准库。出片需[视频依赖](../skills/test-movie-gen/scripts/requirements.txt)。风铃和立体拆解需 Blender |
+| `saki-verify` | `python -B scripts/verify.py --demo` | 仅标准库。独立解码时还需 FFmpeg |
+
+### 希望直接检查整套安装
+
+只装六个技能就能试拍。新开同一项目的 Codex 会话，输入下面的要求。把试拍目录和真实作品分开。
+
+> $saki 试跑已安装的六个技能。先检查依赖，用 Blender 拍相机和三束刘海。刘海中间要用真实导向，最后打开本机审片页，把未测的 GPU 和 UE 项目单独列出。
+
+也可以在刚安装的项目目录手动跑。第一条只需 Python 3.11+，检查入口、合成计数、离线表演和坏文件拒绝。第二条使用已准备好视频和毛发依赖的 Python，路径替换为本机实际位置。
+
+~~~sh
+python -B .agents/skills/saki/scripts/try_skills.py --out work/check
+python -B .agents/skills/saki/scripts/try_skills.py --hair --blender "D:/Blender/blender.exe" --out work/take
+~~~
+
+下面的两组命令适用于下载了**完整仓库**的情况。入口相同。要在其他位置验证另一份安装，增加 `--skills` 并传入六个文件夹共同的上级目录。
+
+~~~sh
+python -B tools/try_skills.py --out Artifacts/first
+~~~
+
+下面是一组 PowerShell 试拍命令。先装两个技能自己的依赖，再把 Blender 路径改成实际程序。脚本只使用本机 CPU 试拍。输出目录已存在就换名字。
+
+~~~powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r skills/saki-groom/scripts/requirements.txt -r skills/test-movie-gen/scripts/requirements.txt
+.venv/Scripts/python.exe -B tools/try_skills.py --hair --blender "D:/Blender/blender.exe" --out Artifacts/first-film
+~~~
+
+打开输出根目录的 **`index.html`**。完整试拍有两支短片，CAMERA 使用新建的相机样件，SILK 使用本次返修生成的 `after/Study.blend`。也能分别查看六机位、发束修正和眼神练习。表演使用编排的曲线，呈现计数为合成输入。`exercise.json` 记录每一步及退出状态。不要把试拍结果当成人物和显卡验收。
+
+### 完整仓库的短命令
+
+在含 `saki.py` 的目录里，`sample`、`inspect`、`render` 使用 `$saki`，其余按下面的命令调用。完整项目额外提供制作单、UE 诊断、同帧比较和防闪工具。
+
+~~~sh
+python -B saki.py groom --demo --out Artifacts/fringe
+python -B saki.py performance --demo --out Artifacts/gaze
+python -B saki.py evidence --demo
+python -B saki.py movie --demo --title WINDBELL --out Artifacts/bell
+python -B saki.py verify --source Artifacts/bell --decode
+~~~
+
+## 把工程交给下一步
+
+- **从资产到毛发。** 保留可信的 `.blend` 副本、可见层清单和等比例视图。原发片和新毛发放在两个能独立显隐的集合。交出去前核对根尖、单位、导向和内层穿面。[局部修订](../skills/saki-groom/references/forelock.md)
+- **从表演到镜头。** 标注角色自身的近眼、场景帧率、首帧、口型范围与原始动作。换机位重新标定。挂接曲线时保留新旧动作，重开看眉眼、泪线、嘴角和回程。[映射到形态键](../skills/saki-performance/references/curves.md)
+- **从宿主到剪辑。** 同姿态、同机位输出连续 PNG。UE 的运行证据单独保留。给 `sr_report` 绑定未转码截图，缺证据就标引擎画面。若只做 Blender 短片，可以跳过 UE 和 NVIDIA。[绑定原图](../skills/saki-nvidia/references/present.md)
+- **从影片到复验。** 在 `timeline.json` 查输出帧对应的场景帧。把六个交付文件原样移到另一文件夹，分开验证解码、循环、运动和视觉。发给朋友的是可公开画面与可重做的方法，角色源工程留在授权位置。[交付检查](../skills/saki-verify/features/artifacts.md)
 
 ## 直接用中文说
 

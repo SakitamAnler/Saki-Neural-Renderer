@@ -1,0 +1,51 @@
+{
+  "schema": "saki.shape-map/1",
+  "near": "R",
+  "bindings": [
+    {
+      "from": "NearLid",
+      "object": "Face",
+      "key": "Blink.R"
+    },
+    {
+      "from": "FarLid",
+      "object": "Face",
+      "key": "Blink.L"
+    },
+    {
+      "from": "SightX",
+      "object": "Face",
+      "key": "Look.X"
+    },
+    {
+      "from": "SightZ",
+      "object": "Face",
+      "key": "Look.Z"
+    },
+    {
+      "from": "Brow",
+      "object": "Face",
+      "key": "Brow"
+    },
+    {
+      "from": "Lips",
+      "object": "Face",
+      "key": "Jaw.Open"
+    },
+    {
+      "from": "Smile",
+      "object": "Face",
+      "key": "Smile"
+    },
+    {
+      "from": "NearLid",
+      "object": "Lashes.R",
+      "key": "Blink"
+    },
+    {
+      "from": "FarLid",
+      "object": "Lashes.L",
+      "key": "Blink"
+    }
+  ]
+}

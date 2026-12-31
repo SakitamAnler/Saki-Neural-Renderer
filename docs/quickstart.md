@@ -1,5 +1,7 @@
 # 本机操作
 
+只安装六个技能时先读[独立使用与整套试拍](skills.md#在一台新电脑上试跑)。下文的 `saki.py` 命令在完整仓库中运行。
+
 ## 从哪一个入口开始
 
 | 目标 | 本机需要什么 | 使用入口 |
@@ -7,6 +9,10 @@
 | 看流程和复制提示词 | 浏览器，下载完整仓库 | [制作页](../Lab/Plugins/SakiProbe/Content/Report/index.html#workflow) |
 | 用制作单和审看记录 | Python 3.11+，仅标准库 | [建单](workflow.md) |
 | 检查模型、布光和实际出图 | 另需 Blender，已验证 5.3.1。OptiX 需要兼容显卡和驱动 | [建模](modeling.md) · [样片](sample.md) |
+| 生成可旋转的分组发束 | Python、NumPy 和 SciPy | [局部练习](../skills/saki-groom/references/forelock.md) |
+| 表情与眼神联动 | Python 标准库。移植需 Blender，求解样例需 UE | [表演输入](../skills/saki-performance/references/curves.md) |
+| 做首页同款分层演示 | 视频依赖和 Blender，纯图片序列可不启用三维展板 | [拍摄与转场](../skills/test-movie-gen/references/production.md) |
+| 从交付文件反查 | Python 标准库，完整解码另需 FFmpeg | [交付物复验](../skills/saki-verify/features/artifacts.md) |
 | 检查 UE 插件线索 | 可信引擎目录与工程描述文件 | 下方的 `doctor` 和 `report` |
 | 验证样件实际导入 | Windows、UE 5.9 编辑器和 PowerShell | [临时交接](delivery.md) |
 

@@ -12,7 +12,7 @@
 
 设置 `SAKI_ENGINE` 后执行 `.\tools\Smoke-Editor.ps1 -Engine $env:SAKI_ENGINE`。只使用本仓库的宿主。要求同次日志包含 `SAKI_MENU_READY`、`SAKI_REPORT`、`SAKI_SMOKE_PASS`，没有 Python 错误，进程退出码为 0，返回的目录包含 HTML 与 JSON。
 
-样件交接可在命令后加 `-SampleDirectory 'Artifacts\sample-本次时间戳'`。检查同次 `SAKI_HANDOFF_PASS` 和 `handoff.json`，逐项核对[交接结果](../../../docs/delivery.md)。
+样件交接可在命令后加 `-SampleDirectory 'Artifacts\sample-本次时间戳'`。检查同次 `SAKI_HANDOFF_PASS` 和 `handoff.json`，逐项核对[交接结果](https://github.com/SakitamAnler/Saki-Neural-Renderer/blob/main/docs/delivery.md)。
 
 ## Gotchas
 
